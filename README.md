@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # IGA — Ikigugu Group Academy
 
 PHP + MySQL LMS with the original HTML/CSS/JS interface preserved.
@@ -38,3 +39,6 @@ All portal and public UI lists/stats load from the database, including:
 - Admin: moderation, audit logs, email templates, settings, storage/backups
 
 CSS/classes under `assets/css/` are unchanged.
+=======
+# IGA
+>>>>>>> 6d91d725589e64e1365b678e14ee8a8df26b761d
