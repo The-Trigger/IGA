@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Course Approvals | IGA Instructor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+</head>
+<body class="dashboard-body">
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <aside id="igaSidebar" class="iga-sidebar" aria-label="Instructor navigation">
+    <a href="dashboard.html" class="sidebar-brand"><span class="iga-logo">IGA</span><span class="brand-text">Instructor</span></a>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Teaching</div>
+      <a href="dashboard.html" class="nav-link"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+      <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+      <a href="live.html" class="nav-link"><i class="fas fa-video"></i><span>Live Classroom</span></a>
+      <a href="assignments.html" class="nav-link"><i class="fas fa-file-pen"></i><span>Assignments</span></a>
+      <a href="quizzes.html" class="nav-link"><i class="fas fa-circle-question"></i><span>Quizzes</span></a>
+      <div class="nav-section">Insights</div>
+      <a href="ai-tools.html" class="nav-link"><i class="fas fa-wand-magic-sparkles"></i><span>AI Tools</span></a>
+      <a href="analytics.html" class="nav-link"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
+      <a href="revenue.html" class="nav-link"><i class="fas fa-sack-dollar"></i><span>Revenue</span></a>
+      <a href="reviews.html" class="nav-link"><i class="fas fa-star"></i><span>Reviews</span></a>
+      <div class="nav-section">Professional</div>
+      <a href="profile.html" class="nav-link"><i class="fas fa-id-card"></i><span>Public Profile</span></a>
+      <a href="approvals.html" class="nav-link active"><i class="fas fa-clipboard-check"></i><span>Approvals</span></a>
+      <a href="bulk-upload.html" class="nav-link"><i class="fas fa-cloud-arrow-up"></i><span>Bulk Upload</span></a>
+      <div class="nav-section">Portal</div>
+      <a href="../../index.html" class="nav-link"><i class="fas fa-globe"></i><span>Public Site</span></a>
+    </nav>
+  </aside>
+
+  <div class="iga-main">
+    <header class="iga-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button id="sidebarToggle" class="btn btn-iga-ghost" type="button" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <nav class="breadcrumb-dash mb-0"><a href="dashboard.html">Instructor</a> / <strong>Approvals</strong></nav>
+      </div>
+      <button class="theme-toggle btn btn-iga-ghost" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+    </header>
+
+    <main id="main" class="iga-content">
+      <div class="mb-4">
+        <h1 class="h4 mb-1">Course Approval Workflow</h1>
+        <p class="text-muted mb-0">Track draft, pending review, and scheduled publish states.</p>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="stat-card iga-card-static"><div class="stat-value">3</div><div class="stat-label">Draft</div></div></div>
+        <div class="col-md-4"><div class="stat-card iga-card-static"><div class="stat-value text-warning">2</div><div class="stat-label">Pending review</div></div></div>
+        <div class="col-md-4"><div class="stat-card iga-card-static"><div class="stat-value text-success">1</div><div class="stat-label">Scheduled publish</div></div></div>
+      </div>
+
+      <ul class="nav nav-pills mb-4" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabDraft">Draft</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabPending">Pending</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabScheduled">Scheduled</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="tabDraft">
+          <div class="iga-card iga-card-static mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+              <div><span class="badge bg-secondary mb-2">Draft</span><h5 class="mb-1">Advanced TypeScript Patterns</h5><p class="small text-muted mb-0">Last edited Jul 13 · 8 of 12 modules complete</p></div>
+              <div class="d-flex gap-2"><a href="course-edit.html" class="btn btn-sm btn-iga-outline">Edit</a><button class="btn btn-sm btn-iga" onclick="IGA.confirm('Submit for review?', 'Admin will review within 48 hours.').then(r => r.isConfirmed && IGA.toast('Submitted for review', 'success'))">Submit for review</button></div>
+            </div>
+          </div>
+          <div class="iga-card iga-card-static">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+              <div><span class="badge bg-secondary mb-2">Draft</span><h5 class="mb-1">DevOps Fundamentals</h5><p class="small text-muted mb-0">Last edited Jul 10 · 3 of 10 modules complete</p></div>
+              <a href="course-edit.html" class="btn btn-sm btn-iga-outline">Edit</a>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="tabPending">
+          <div class="iga-card iga-card-static mb-3 border-start border-4 border-warning">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+              <div><span class="badge bg-warning text-dark mb-2">Pending review</span><h5 class="mb-1">GraphQL API Design</h5><p class="small text-muted mb-0">Submitted Jul 12 · Awaiting admin approval</p></div>
+              <button class="btn btn-sm btn-iga-outline" disabled>Awaiting admin</button>
+            </div>
+          </div>
+          <div class="iga-card iga-card-static">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+              <div><span class="badge bg-warning text-dark mb-2">Pending review</span><h5 class="mb-1">UI/UX Accessibility</h5><p class="small text-muted mb-0">Submitted Jul 11 · Feedback requested on module 4</p></div>
+              <a href="course-edit.html" class="btn btn-sm btn-iga">Address feedback</a>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="tabScheduled">
+          <div class="iga-card iga-card-static border-start border-4 border-success">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+              <div><span class="badge bg-success mb-2">Scheduled publish</span><h5 class="mb-1">React Server Components</h5><p class="small text-muted mb-0">Approved · Goes live Jul 20, 2026 at 9:00 AM</p></div>
+              <button class="btn btn-sm btn-iga-outline" onclick="IGA.toast('Publish schedule updated (demo)', 'info')">Reschedule</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "name": "Ikigugu Group Academy",
+  "short_name": "IGA",
+  "description": "AI-powered learning platform — courses, certificates, and AI tutoring.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#198754",
+  "background_color": "#ffffff",
+  "lang": "en",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "assets/images/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/logo.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/images/logo.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse Courses",
+      "url": "./pages/courses.html",
+      "description": "Explore the course catalog"
+    },
+    {
+      "name": "AI Tutor",
+      "url": "./pages/student/ai-tutor.html",
+      "description": "Chat with your AI study assistant"
+    },
+    {
+      "name": "Verify Certificate",
+      "url": "./pages/certificates/verify.html",
+      "description": "Verify an IGA certificate"
+    }
+  ]
+}

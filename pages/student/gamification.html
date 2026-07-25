@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gamification — IGA Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+</head>
+<body class="dashboard-body">
+  <a class="visually-hidden-focusable" href="#mainContent">Skip to content</a>
+
+  <aside id="igaSidebar" class="iga-sidebar">
+    <a href="dashboard.html" class="sidebar-brand">
+      <span class="iga-logo">IGA</span>
+      <span class="brand-text">Student Portal</span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Student navigation">
+      <div class="nav-section">Learn</div>
+      <a href="dashboard.html" class="nav-link"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+      <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+      <a href="player.html" class="nav-link"><i class="fas fa-circle-play"></i><span>Course Player</span></a>
+      <a href="roadmap.html" class="nav-link"><i class="fas fa-route"></i><span>Roadmap</span></a>
+      <a href="library.html" class="nav-link"><i class="fas fa-book"></i><span>Library</span></a>
+      <a href="favorites.html" class="nav-link"><i class="fas fa-heart"></i><span>Favorites</span></a>
+      <a href="bookmarks.html" class="nav-link"><i class="fas fa-bookmark"></i><span>Bookmarks</span></a>
+      <a href="downloads.html" class="nav-link"><i class="fas fa-download"></i><span>Downloads</span></a>
+      <div class="nav-section">Assess</div>
+      <a href="assignments.html" class="nav-link"><i class="fas fa-file-lines"></i><span>Assignments</span></a>
+      <a href="quizzes.html" class="nav-link"><i class="fas fa-clipboard-question"></i><span>Quizzes</span></a>
+      <a href="past-exams.html" class="nav-link"><i class="fas fa-scroll"></i><span>Past Exams</span></a>
+      <a href="plagiarism.html" class="nav-link"><i class="fas fa-magnifying-glass-chart"></i><span>Plagiarism</span></a>
+      <a href="proctoring.html" class="nav-link"><i class="fas fa-shield-halved"></i><span>Proctoring</span></a>
+      <div class="nav-section">AI Tools</div>
+      <a href="ai-hub.html" class="nav-link"><i class="fas fa-wand-magic-sparkles"></i><span>AI Hub</span></a>
+      <a href="ai-tutor.html" class="nav-link"><i class="fas fa-robot"></i><span>AI Tutor</span></a>
+      <a href="analytics.html" class="nav-link"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
+      <div class="nav-section">Engage</div>
+      <a href="gamification.html" class="nav-link active"><i class="fas fa-trophy"></i><span>Gamification</span></a>
+      <div class="nav-section">Community</div>
+      <a href="forums.html" class="nav-link"><i class="fas fa-comments"></i><span>Forums</span></a>
+      <a href="messaging.html" class="nav-link"><i class="fas fa-envelope"></i><span>Messages</span></a>
+      <div class="nav-section">Career</div>
+      <a href="career.html" class="nav-link"><i class="fas fa-briefcase"></i><span>Career Center</span></a>
+      <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+      <div class="nav-section">Account</div>
+      <a href="profile.html" class="nav-link"><i class="fas fa-user-gear"></i><span>Profile</span></a>
+    </nav>
+    <div class="p-3 border-top">
+      <a href="../../index.html" class="nav-link"><i class="fas fa-arrow-left"></i><span>Back to site</span></a>
+    </div>
+  </aside>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="iga-main">
+    <header id="igaTopbar" class="iga-topbar">
+      <div class="d-flex align-items-center gap-2">
+        <button id="sidebarToggle" class="btn btn-iga-ghost" type="button" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+      </div>
+      <div class="d-flex align-items-center gap-2 gap-md-3">
+        <button class="btn btn-iga-ghost theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+        <div class="dropdown">
+          <button class="btn btn-iga-ghost d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="rounded-circle bg-success text-white d-grid place-items-center" style="width:36px;height:36px;font-weight:700;">AM</span>
+            <span class="d-none d-lg-inline small fw-semibold">Aline M.</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+            <li><a class="dropdown-item" href="../../pages/auth/login.html"><i class="fas fa-right-from-bracket me-2"></i>Sign out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent" class="iga-content">
+      <nav class="breadcrumb-dash" aria-label="Breadcrumb">
+        <a href="dashboard.html">Student</a> / <span>Gamification</span>
+      </nav>
+
+      <div class="welcome-card mb-4" data-aos="fade-up">
+        <div class="row align-items-center position-relative" style="z-index:1;">
+          <div class="col-lg-8">
+            <span class="ai-badge mb-2"><i class="fas fa-crown"></i> Level 12 Scholar</span>
+            <h2 class="mb-2">Your learning journey</h2>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="xp-chip"><i class="fas fa-star text-warning"></i> 2,450 XP</span>
+              <span class="xp-chip"><i class="fas fa-coins text-warning"></i> 380 coins</span>
+              <span class="xp-chip"><i class="fas fa-fire streak-fire"></i> 12-day streak</span>
+            </div>
+            <div class="progress mt-3" style="height:10px;max-width:400px;">
+              <div class="progress-bar bg-warning" style="width:68%"></div>
+            </div>
+            <p class="small mt-2 mb-0 opacity-90">550 XP to Level 13</p>
+          </div>
+          <div class="col-lg-4 mt-3 mt-lg-0">
+            <div class="d-flex gap-2 justify-content-lg-end flex-wrap">
+              <div class="badge-earned" title="Fast Learner"><i class="fas fa-bolt"></i></div>
+              <div class="badge-earned" title="Quiz Master"><i class="fas fa-trophy"></i></div>
+              <div class="badge-earned" title="AI Explorer"><i class="fas fa-robot"></i></div>
+              <div class="badge-earned" title="Streak Hero"><i class="fas fa-fire"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4" data-aos="fade-up">
+          <div class="iga-card iga-card-static h-100">
+            <h6 class="mb-3"><i class="fas fa-calendar-day text-success me-2"></i>Daily goals</h6>
+            <ul class="list-unstyled small mb-0">
+              <li class="d-flex justify-content-between py-2 border-bottom"><span><i class="fas fa-check-circle text-success me-2"></i>Watch 30 min of lessons</span><span class="text-muted">30/30</span></li>
+              <li class="d-flex justify-content-between py-2 border-bottom"><span><i class="fas fa-check-circle text-success me-2"></i>Complete 1 quiz</span><span class="text-muted">1/1</span></li>
+              <li class="d-flex justify-content-between py-2"><span><i class="far fa-circle text-muted me-2"></i>AI tutor session</span><span class="text-muted">0/1</span></li>
+            </ul>
+            <span class="badge bg-success mt-3">+50 XP when complete</span>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="50">
+          <div class="iga-card iga-card-static h-100">
+            <h6 class="mb-3"><i class="fas fa-calendar-week text-warning me-2"></i>Weekly missions</h6>
+            <ul class="list-unstyled small mb-0">
+              <li class="py-2 border-bottom"><span class="badge bg-warning text-dark me-2">3/5</span>Finish 5 lessons</li>
+              <li class="py-2 border-bottom"><span class="badge bg-success me-2">Done</span>Submit 1 assignment</li>
+              <li class="py-2"><span class="badge bg-secondary me-2">0/1</span>Join a live class</li>
+            </ul>
+            <span class="badge bg-warning text-dark mt-3">Reward: 120 coins</span>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="iga-card iga-card-static h-100">
+            <h6 class="mb-3"><i class="fas fa-calendar text-success me-2"></i>Monthly challenges</h6>
+            <ul class="list-unstyled small mb-0">
+              <li class="py-2 border-bottom"><span class="badge bg-success me-2">14/20</span>Study hours goal</li>
+              <li class="py-2 border-bottom"><span class="badge bg-warning text-dark me-2">2/3</span>Earn certificates</li>
+              <li class="py-2"><span class="badge bg-secondary me-2">0/10</span>Forum contributions</li>
+            </ul>
+            <span class="badge bg-success mt-3">Grand prize: Gold badge</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="iga-card iga-card-static">
+            <h5 class="mb-3"><i class="fas fa-ranking-star text-warning me-2"></i>Leaderboard</h5>
+            <div class="table-responsive">
+              <table class="table table-iga table-sm mb-0">
+                <thead><tr><th>Rank</th><th>Student</th><th>XP</th><th>Level</th></tr></thead>
+                <tbody>
+                  <tr><td><i class="fas fa-crown text-warning"></i> 1</td><td>K. Uwase</td><td>3,120</td><td>14</td></tr>
+                  <tr><td>2</td><td>J. Nkurunziza</td><td>2,890</td><td>13</td></tr>
+                  <tr><td>3</td><td>M. Habimana</td><td>2,710</td><td>13</td></tr>
+                  <tr class="table-success"><td><strong>#24</strong></td><td><strong>Aline M. (you)</strong></td><td><strong>2,450</strong></td><td><strong>12</strong></td></tr>
+                  <tr><td>25</td><td>P. Mugisha</td><td>2,380</td><td>12</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="50">
+          <div class="iga-card iga-card-static">
+            <h5 class="mb-3"><i class="fas fa-gift text-success me-2"></i>Rewards shop</h5>
+            <div class="row g-2">
+              <div class="col-6"><div class="tool-tile py-3"><i class="fas fa-palette"></i><h6 class="small">Custom avatar</h6><p class="small text-muted mb-0">200 coins</p></div></div>
+              <div class="col-6"><div class="tool-tile py-3"><i class="fas fa-bolt"></i><h6 class="small">XP boost 2×</h6><p class="small text-muted mb-0">150 coins</p></div></div>
+              <div class="col-6"><div class="tool-tile py-3"><i class="fas fa-robot"></i><h6 class="small">+50 AI credits</h6><p class="small text-muted mb-0">100 coins</p></div></div>
+              <div class="col-6"><div class="tool-tile py-3"><i class="fas fa-certificate"></i><h6 class="small">Early certificate</h6><p class="small text-muted mb-0">500 coins</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="iga-card iga-card-static" data-aos="fade-up">
+        <h5 class="mb-4"><i class="fas fa-timeline text-success me-2"></i>Achievement timeline</h5>
+        <div class="roadmap">
+          <div class="roadmap-step done">
+            <h6 class="mb-1"><i class="fas fa-bolt text-warning me-2"></i>Fast Learner</h6>
+            <p class="small text-muted mb-0">Completed 10 lessons in one week · Jul 5, 2026</p>
+          </div>
+          <div class="roadmap-step done">
+            <h6 class="mb-1"><i class="fas fa-trophy text-warning me-2"></i>Quiz Master</h6>
+            <p class="small text-muted mb-0">Scored 90%+ on 5 consecutive quizzes · Jul 8, 2026</p>
+          </div>
+          <div class="roadmap-step done">
+            <h6 class="mb-1"><i class="fas fa-fire text-danger me-2"></i>12-Day Streak</h6>
+            <p class="small text-muted mb-0">Studied every day for 12 days · Jul 14, 2026</p>
+          </div>
+          <div class="roadmap-step current">
+            <h6 class="mb-1"><i class="fas fa-robot text-success me-2"></i>AI Explorer</h6>
+            <p class="small text-muted mb-0">Use 10 different AI tools · 7/10 complete</p>
+            <div class="progress mt-2" style="height:6px;max-width:200px;"><div class="progress-bar bg-success" style="width:70%"></div></div>
+          </div>
+          <div class="roadmap-step">
+            <h6 class="mb-1"><i class="fas fa-crown text-muted me-2"></i>Level 15 Scholar</h6>
+            <p class="small text-muted mb-0">Reach Level 15 · Locked</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/charts.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+  <script src="../../assets/js/components.js"></script>
+</body>
+</html>

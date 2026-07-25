@@ -1,0 +1,13 @@
+<!--
+  IGA PWA head snippet — copy into <head> of HTML pages.
+  Adjust relative paths per page depth:
+    - Root (index.html): href="manifest.webmanifest" href="assets/..."
+    - pages/*.html:      href="../manifest.webmanifest"
+    - pages/*/*.html:    href="../../manifest.webmanifest"
+-->
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="theme-color" content="#198754" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="IGA" />
+<link rel="apple-touch-icon" href="../assets/images/logo.svg" />

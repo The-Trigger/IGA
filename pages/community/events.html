@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Events — IGA Community</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+</head>
+<body class="dashboard-body">
+  <a class="visually-hidden-focusable" href="#mainContent">Skip to content</a>
+  <aside id="igaSidebar" class="iga-sidebar">
+    <a href="index.html" class="sidebar-brand"><span class="iga-logo">IGA</span><span class="brand-text">Community</span></a>
+    <nav class="sidebar-nav" aria-label="Community navigation">
+      <div class="nav-section">Explore</div>
+      <a href="index.html" class="nav-link"><i class="fas fa-house"></i><span>Home</span></a>
+      <a href="study-groups.html" class="nav-link"><i class="fas fa-people-group"></i><span>Study Groups</span></a>
+      <a href="live-chat.html" class="nav-link"><i class="fas fa-comments"></i><span>Live Chat</span></a>
+      <a href="announcements.html" class="nav-link"><i class="fas fa-bullhorn"></i><span>Announcements</span></a>
+      <a href="events.html" class="nav-link active"><i class="fas fa-calendar-days"></i><span>Events</span></a>
+      <a href="polls.html" class="nav-link"><i class="fas fa-square-poll-vertical"></i><span>Polls</span></a>
+      <div class="nav-section">Portal</div>
+      <a href="../student/dashboard.html" class="nav-link"><i class="fas fa-gauge-high"></i><span>Student Portal</span></a>
+    </nav>
+    <div class="p-3 border-top"><a href="../../index.html" class="nav-link"><i class="fas fa-arrow-left"></i><span>Back to site</span></a></div>
+  </aside>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="iga-main">
+    <header class="iga-topbar">
+      <div class="d-flex align-items-center gap-2">
+        <button id="sidebarToggle" class="btn btn-iga-ghost" type="button" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <nav class="breadcrumb-dash mb-0"><a href="index.html">Community</a> / <strong>Events</strong></nav>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="btn-group btn-group-sm" role="group" aria-label="View mode">
+          <button type="button" class="btn btn-iga active" id="viewList"><i class="fas fa-list"></i></button>
+          <button type="button" class="btn btn-iga-outline" id="viewGrid"><i class="fas fa-grip"></i></button>
+        </div>
+        <button class="btn btn-iga-ghost theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+      </div>
+    </header>
+
+    <main id="mainContent" class="iga-content">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div><h2 class="h4 mb-1">Community Events</h2><p class="text-muted mb-0">Workshops, hack nights, and live sessions.</p></div>
+        <button class="btn btn-iga btn-sm" onclick="IGA.toast('Add to calendar (demo)', 'success')"><i class="fas fa-calendar-plus me-1"></i> Sync calendar</button>
+      </div>
+
+      <div id="eventsListView">
+        <div class="iga-card iga-card-static mb-3">
+          <div class="row align-items-center g-3">
+            <div class="col-auto text-center">
+              <div class="rounded bg-success text-white px-3 py-2"><div class="fw-bold fs-4">18</div><div class="small text-uppercase">Jul</div></div>
+            </div>
+            <div class="col">
+              <h5 class="mb-1">Community Hack Night</h5>
+              <p class="small text-muted mb-1"><i class="fas fa-clock me-1"></i>6:00 PM – 9:00 PM · Virtual</p>
+              <p class="small mb-0">Build a mini-project with peers. Teams assigned at check-in.</p>
+            </div>
+            <div class="col-auto"><button class="btn btn-iga btn-sm" data-rsvp>RSVP</button></div>
+          </div>
+        </div>
+        <div class="iga-card iga-card-static mb-3">
+          <div class="row align-items-center g-3">
+            <div class="col-auto text-center">
+              <div class="rounded bg-warning text-dark px-3 py-2"><div class="fw-bold fs-4">20</div><div class="small text-uppercase">Jul</div></div>
+            </div>
+            <div class="col">
+              <h5 class="mb-1">Employer Tech Fair — Virtual Booths</h5>
+              <p class="small text-muted mb-1"><i class="fas fa-clock me-1"></i>10:00 AM – 4:00 PM · Career Center</p>
+              <p class="small mb-0">Meet 12 hiring partners. Resume reviews available.</p>
+            </div>
+            <div class="col-auto"><button class="btn btn-iga-outline btn-sm" disabled>Registered</button></div>
+          </div>
+        </div>
+        <div class="iga-card iga-card-static mb-3">
+          <div class="row align-items-center g-3">
+            <div class="col-auto text-center">
+              <div class="rounded bg-primary text-white px-3 py-2"><div class="fw-bold fs-4">22</div><div class="small text-uppercase">Jul</div></div>
+            </div>
+            <div class="col">
+              <h5 class="mb-1">Intro to Cloud Architecture Workshop</h5>
+              <p class="small text-muted mb-1"><i class="fas fa-clock me-1"></i>2:00 PM – 3:30 PM · Live classroom</p>
+              <p class="small mb-0">AWS basics with hands-on labs. Open to all enrolled students.</p>
+            </div>
+            <div class="col-auto"><button class="btn btn-iga btn-sm" data-rsvp>RSVP</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="eventsGridView" class="row g-4 d-none">
+        <div class="col-md-6 col-lg-4">
+          <div class="iga-card h-100 text-center p-4">
+            <div class="display-6 text-success fw-bold">18</div>
+            <div class="text-muted small mb-2">July 2026</div>
+            <h6>Hack Night</h6>
+            <p class="small text-muted">6 PM · Virtual</p>
+            <button class="btn btn-sm btn-iga" data-rsvp>RSVP</button>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="iga-card h-100 text-center p-4">
+            <div class="display-6 text-warning fw-bold">20</div>
+            <div class="text-muted small mb-2">July 2026</div>
+            <h6>Tech Fair</h6>
+            <p class="small text-muted">10 AM · Career</p>
+            <span class="badge bg-success">Registered</span>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="iga-card h-100 text-center p-4">
+            <div class="display-6 text-primary fw-bold">22</div>
+            <div class="text-muted small mb-2">July 2026</div>
+            <h6>Cloud Workshop</h6>
+            <p class="small text-muted">2 PM · Live</p>
+            <button class="btn btn-sm btn-iga" data-rsvp>RSVP</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+  <script>
+    document.getElementById('viewList').addEventListener('click', () => {
+      document.getElementById('eventsListView').classList.remove('d-none');
+      document.getElementById('eventsGridView').classList.add('d-none');
+      document.getElementById('viewList').classList.replace('btn-iga-outline', 'btn-iga');
+      document.getElementById('viewGrid').classList.replace('btn-iga', 'btn-iga-outline');
+    });
+    document.getElementById('viewGrid').addEventListener('click', () => {
+      document.getElementById('eventsGridView').classList.remove('d-none');
+      document.getElementById('eventsListView').classList.add('d-none');
+      document.getElementById('viewGrid').classList.replace('btn-iga-outline', 'btn-iga');
+      document.getElementById('viewList').classList.replace('btn-iga', 'btn-iga-outline');
+    });
+    document.querySelectorAll('[data-rsvp]').forEach(btn => {
+      btn.addEventListener('click', () => IGA.confirm('RSVP to this event?', 'You will receive a calendar invite.').then(r => {
+        if (r.isConfirmed) { btn.textContent = 'Registered'; btn.disabled = true; btn.classList.replace('btn-iga', 'btn-iga-outline'); IGA.toast('RSVP confirmed!', 'success'); }
+      }));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Browse IGA courses — filter by category, difficulty, price, and ratings. Enroll or save to wishlist." />
+  <title>Courses | IGA — Ikigugu Group Academy</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/dark-mode.css" />
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <nav class="navbar navbar-expand-lg iga-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">
+        <img src="../assets/images/logo.svg" alt="" width="40" height="40" class="rounded" />
+        <span>Ikigugu Academy</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="courses.html">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><button class="theme-toggle ms-lg-2" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-iga-outline btn-sm" href="auth/login.html">Login</a></li>
+          <li class="nav-item"><a class="btn btn-iga btn-sm" href="auth/register.html">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-3">
+          <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Courses</li>
+        </ol>
+      </nav>
+      <h1 class="display-brand mb-2" data-aos="fade-up">Explore courses</h1>
+      <p class="mb-4 opacity-90" data-aos="fade-up" data-aos-delay="60">480+ expert-led paths with AI study tools built in.</p>
+      <form class="hero-search mx-0" data-iga-search="courses.html" role="search" data-aos="fade-up" data-aos-delay="100">
+        <input type="search" id="courseSearch" placeholder="Search courses, skills, topics…" aria-label="Search courses" />
+        <button class="btn btn-iga" type="submit"><i class="fas fa-search"></i></button>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="section pt-4">
+    <div class="container">
+      <!-- Filters -->
+      <div class="filter-bar" data-aos="fade-up">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-6 col-lg-3">
+            <label class="form-label" for="filterCategory">Category</label>
+            <select class="form-select" id="filterCategory" data-course-filter>
+              <option value="">All categories</option>
+              <option value="tech">Technology</option>
+              <option value="business">Business</option>
+              <option value="design">Design</option>
+              <option value="science">Science</option>
+              <option value="languages">Languages</option>
+              <option value="ai">AI Skills</option>
+            </select>
+          </div>
+          <div class="col-md-6 col-lg-2">
+            <label class="form-label" for="filterDifficulty">Difficulty</label>
+            <select class="form-select" id="filterDifficulty" data-course-filter>
+              <option value="">All levels</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="col-md-6 col-lg-2">
+            <label class="form-label" for="filterPrice">Price</label>
+            <select class="form-select" id="filterPrice" data-course-filter>
+              <option value="">Any price</option>
+              <option value="free">Free</option>
+              <option value="paid">Paid</option>
+              <option value="under50">Under $50</option>
+            </select>
+          </div>
+          <div class="col-md-6 col-lg-2">
+            <label class="form-label" for="filterRating">Min. rating</label>
+            <select class="form-select" id="filterRating" data-course-filter>
+              <option value="">Any rating</option>
+              <option value="4.5">4.5+ stars</option>
+              <option value="4.0">4.0+ stars</option>
+              <option value="3.5">3.5+ stars</option>
+            </select>
+          </div>
+          <div class="col-lg-3 d-flex gap-2">
+            <button type="button" class="btn btn-iga flex-grow-1" id="applyFilters"><i class="fas fa-filter me-1"></i> Apply</button>
+            <button type="button" class="btn btn-iga-outline" id="clearFilters" aria-label="Clear filters"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <p class="text-muted mb-0"><span id="courseCount">9</span> courses found</p>
+        <select class="form-select form-select-sm w-auto" id="sortCourses" aria-label="Sort courses">
+          <option value="popular">Most popular</option>
+          <option value="rating">Highest rated</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+        </select>
+      </div>
+
+      <div class="row g-4" id="courseGrid">
+        <div class="col-md-6 col-lg-4 course-item" data-category="tech" data-difficulty="intermediate" data-price="49" data-rating="4.9" data-title="Full-Stack JavaScript Mastery" data-aos="fade-up">
+          <article class="iga-card course-card h-100">
+            <div class="course-thumb"><i class="fas fa-code"></i></div>
+            <span class="badge-iga">Technology</span>
+            <h2 class="h5 mt-2">Full-Stack JavaScript Mastery</h2>
+            <p class="text-muted small">Build modern web apps with React, Node.js, and databases.</p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="avatar">AK</div>
+              <div>
+                <div class="fw-semibold small">Amina Kabano</div>
+                <div class="text-muted small">Senior Web Instructor</div>
+              </div>
+            </div>
+            <div class="course-meta">
+              <span class="rating-stars"><i class="fas fa-star"></i> 4.9</span>
+              <span>Intermediate</span>
+              <span><i class="fas fa-clock"></i> 42h</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-tag">$49</span>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-wishlist aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button type="button" class="btn btn-sm btn-iga" data-enroll>Enroll</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 course-item" data-category="ai" data-difficulty="advanced" data-price="79" data-rating="4.8" data-title="Practical Machine Learning" data-aos="fade-up" data-aos-delay="50">
+          <article class="iga-card course-card h-100">
+            <div class="course-thumb alt-1"><i class="fas fa-brain"></i></div>
+            <span class="badge-iga">AI Skills</span>
+            <h2 class="h5 mt-2">Practical Machine Learning</h2>
+            <p class="text-muted small">From regression to neural nets with real-world projects.</p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="avatar">DN</div>
+              <div>
+                <div class="fw-semibold small">Dr. Niyonsenga</div>
+                <div class="text-muted small">AI Research Lead</div>
+              </div>
+            </div>
+            <div class="course-meta">
+              <span class="rating-stars"><i class="fas fa-star"></i> 4.8</span>
+              <span>Advanced</span>
+              <span><i class="fas fa-clock"></i> 56h</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-tag">$79</span>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-wishlist aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button type="button" class="btn btn-sm btn-iga" data-enroll>Enroll</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 course-item" data-category="science" data-difficulty="beginner" data-price="0" data-rating="4.7" data-title="Data Literacy Foundations" data-aos="fade-up" data-aos-delay="100">
+          <article class="iga-card course-card h-100">
+            <div class="course-thumb alt-3"><i class="fas fa-chart-line"></i></div>
+            <span class="badge-gold">Free</span>
+            <h2 class="h5 mt-2">Data Literacy Foundations</h2>
+            <p class="text-muted small">Understand data, charts, and basic analysis for any role.</p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="avatar">JP</div>
+              <div>
+                <div class="fw-semibold small">Jean Pierre</div>
+                <div class="text-muted small">Data Educator</div>
+              </div>
+            </div>
+            <div class="course-meta">
+              <span class="rating-stars"><i class="fas fa-star"></i> 4.7</span>
+              <span>Beginner</span>
+              <span><i class="fas fa-clock"></i> 12h</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-tag free">Free</span>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-wishlist aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button type="button" class="btn btn-sm btn-iga" data-enroll>Enroll</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 course-item" data-category="business" data-difficulty="beginner" data-price="29" data-rating="4.6" data-title="Startup Essentials" data-aos="fade-up">
+          <article class="iga-card course-card h-100">
+            <div class="course-thumb alt-2"><i class="fas fa-rocket"></i></div>
+            <span class="badge-iga">Business</span>
+            <h2 class="h5 mt-2">Startup Essentials</h2>
+            <p class="text-muted small">Validate ideas, build MVPs, and pitch to investors.</p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="avatar">PM</div>
+              <div>
+                <div class="fw-semibold small">Patrick Mugisha</div>
+                <div class="text-muted small">Entrepreneurship Coach</div>
+              </div>
+            </div>
+            <div class="course-meta">
+              <span class="rating-stars"><i class="fas fa-star"></i> 4.6</span>
+              <span>Beginner</span>
+              <span><i class="fas fa-clock"></i> 18h</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-tag">$29</span>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-wishlist aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button type="button" class="btn btn-sm btn-iga" data-enroll>Enroll</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 course-item" data-category="design" data-difficulty="intermediate" data-price="39" data-rating="4.8" data-title="UI/UX Design Systems" data-aos="fade-up" data-aos-delay="50">
+          <article class="iga-card course-card h-100">
+            <div class="course-thumb"><i class="fas fa-palette"></i></div>
+            <span class="badge-iga">Design</span>
+            <h2 class="h5 mt-2">UI/UX Design Systems</h2>
+            <p class="text-muted small">Create cohesive, accessible interfaces with Figma.</p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="avatar">SK</div>
+              <div>
+                <div class="fw-semibold small">Sarah Keza</div>
+                <div class="text-muted small">Design Director</div>
+              </div>
+            </div>
+            <div class="course-meta">
+              <span class="rating-stars"><i class="fas fa-star"></i> 4.8</span>
+              <span>Intermediate</span>
+              <span><i class="fas fa-clock"></i> 28h</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-tag">$39</span>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-wishlist aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button type="button" class="btn btn-sm btn-iga" data-enroll>Enroll</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 course-item" data-category="languages" data-difficulty="beginner" data-price="0" data-rating="4.5" data-title="Professional English Communication" data-aos="fade-up" data-aos-delay="100">
+          <article class="iga-card course-card h-100">
+            <div class="course-thumb alt-1"><i class="fas fa-language"></i></div>
+            <span class="badge-gold">Free</span>
+            <h2 class="h5 mt-2">Professional English Communication</h2>
+            <p class="text-muted small">Write emails, present ideas, and ace interviews in English.</p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="avatar">CM</div>
+              <div>
+                <div class="fw-semibold small">Clarisse M.</div>
+                <div class="text-muted small">Language Coach</div>
+              </div>
+            </div>
+            <div class="course-meta">
+              <span class="rating-stars"><i class="fas fa-star"></i> 4.5</span>
+              <span>Beginner</span>
+              <span><i class="fas fa-clock"></i> 20h</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-tag free">Free</span>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-wishlist aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button type="button" class="btn btn-sm btn-iga" data-enroll>Enroll</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 course-item" data-category="tech" data-difficulty="advanced" data-price="59" data-rating="4.9" data-title="Cloud DevOps with AWS" data-aos="fade-up">
+          <article class="iga-card course-card h-100">
+            <div class="course-thumb alt-2"><i class="fas fa-cloud"></i></div>
+            <span class="badge-iga">Technology</span>
+            <h2 class="h5 mt-2">Cloud DevOps with AWS</h2>
+            <p class="text-muted small">CI/CD pipelines, containers, and infrastructure as code.</p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="avatar">ET</div>
+              <div>
+                <div class="fw-semibold small">Eric Tuyishime</div>
+                <div class="text-muted small">CTO &amp; DevOps Lead</div>
+              </div>
+            </div>
+            <div class="course-meta">
+              <span class="rating-stars"><i class="fas fa-star"></i> 4.9</span>
+              <span>Advanced</span>
+              <span><i class="fas fa-clock"></i> 38h</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-tag">$59</span>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-wishlist aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button type="button" class="btn btn-sm btn-iga" data-enroll>Enroll</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 course-item" data-category="ai" data-difficulty="intermediate" data-price="45" data-rating="4.7" data-title="Prompt Engineering Mastery" data-aos="fade-up" data-aos-delay="50">
+          <article class="iga-card course-card h-100">
+            <div class="course-thumb"><i class="fas fa-wand-magic-sparkles"></i></div>
+            <span class="badge-iga">AI Skills</span>
+            <h2 class="h5 mt-2">Prompt Engineering Mastery</h2>
+            <p class="text-muted small">Get better outputs from LLMs for work and study.</p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="avatar">ET</div>
+              <div>
+                <div class="fw-semibold small">Eric Tuyishime</div>
+                <div class="text-muted small">AI Engineer</div>
+              </div>
+            </div>
+            <div class="course-meta">
+              <span class="rating-stars"><i class="fas fa-star"></i> 4.7</span>
+              <span>Intermediate</span>
+              <span><i class="fas fa-clock"></i> 14h</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-tag">$45</span>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-wishlist aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button type="button" class="btn btn-sm btn-iga" data-enroll>Enroll</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 course-item" data-category="business" data-difficulty="intermediate" data-price="35" data-rating="4.4" data-title="Digital Marketing Analytics" data-aos="fade-up" data-aos-delay="100">
+          <article class="iga-card course-card h-100">
+            <div class="course-thumb alt-3"><i class="fas fa-bullhorn"></i></div>
+            <span class="badge-iga">Business</span>
+            <h2 class="h5 mt-2">Digital Marketing Analytics</h2>
+            <p class="text-muted small">Track campaigns, optimize ROI, and report with confidence.</p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="avatar">RM</div>
+              <div>
+                <div class="fw-semibold small">Robert M.</div>
+                <div class="text-muted small">Growth Strategist</div>
+              </div>
+            </div>
+            <div class="course-meta">
+              <span class="rating-stars"><i class="fas fa-star"></i> 4.4</span>
+              <span>Intermediate</span>
+              <span><i class="fas fa-clock"></i> 22h</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-tag">$35</span>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-wishlist aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                <button type="button" class="btn btn-sm btn-iga" data-enroll>Enroll</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div id="noCourses" class="text-center py-5 d-none" data-aos="fade-up">
+        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+        <h2 class="h5">No courses match your filters</h2>
+        <p class="text-muted">Try adjusting your search or clearing filters.</p>
+        <button type="button" class="btn btn-iga" id="clearFiltersEmpty">Clear filters</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="iga-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="iga-logo">IGA</span>
+            <strong class="text-white">Ikigugu Group Academy</strong>
+          </div>
+          <p>AI-powered learning for the next generation of builders, leaders, and creators.</p>
+          <div class="social-links mt-3">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h5>Explore</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="courses.html">Courses</a></li>
+            <li class="mb-2"><a href="pricing.html">Pricing</a></li>
+            <li class="mb-2"><a href="about.html">About</a></li>
+            <li class="mb-2"><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h5>Portals</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="student/dashboard.html">Student</a></li>
+            <li class="mb-2"><a href="instructor/dashboard.html">Instructor</a></li>
+            <li class="mb-2"><a href="admin/dashboard.html">Admin</a></li>
+            <li class="mb-2"><a href="auth/login.html">Login</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <h5>Contact</h5>
+          <p class="mb-1"><i class="fas fa-envelope me-2"></i> hello@ikigugu.academy</p>
+          <p class="mb-1"><i class="fas fa-phone me-2"></i> +250 788 000 000</p>
+          <p class="mb-0"><i class="fas fa-location-dot me-2"></i> Kigali, Rwanda</p>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>&copy; 2026 Ikigugu Group Academy. All rights reserved.</span>
+        <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const items = [...document.querySelectorAll(".course-item")];
+      const countEl = document.getElementById("courseCount");
+      const noEl = document.getElementById("noCourses");
+      const grid = document.getElementById("courseGrid");
+      const searchInput = document.getElementById("courseSearch");
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("q")) searchInput.value = params.get("q");
+      if (params.get("cat")) document.getElementById("filterCategory").value = params.get("cat");
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        const cat = document.getElementById("filterCategory").value;
+        const diff = document.getElementById("filterDifficulty").value;
+        const price = document.getElementById("filterPrice").value;
+        const rating = parseFloat(document.getElementById("filterRating").value) || 0;
+        let visible = 0;
+
+        items.forEach((el) => {
+          const title = (el.dataset.title || "").toLowerCase();
+          const p = parseFloat(el.dataset.price);
+          const r = parseFloat(el.dataset.rating);
+          let show = true;
+          if (q && !title.includes(q)) show = false;
+          if (cat && el.dataset.category !== cat) show = false;
+          if (diff && el.dataset.difficulty !== diff) show = false;
+          if (rating && r < rating) show = false;
+          if (price === "free" && p > 0) show = false;
+          if (price === "paid" && p === 0) show = false;
+          if (price === "under50" && (p === 0 || p >= 50)) show = false;
+          el.classList.toggle("d-none", !show);
+          if (show) visible++;
+        });
+
+        countEl.textContent = visible;
+        noEl.classList.toggle("d-none", visible > 0);
+        grid.classList.toggle("d-none", visible === 0);
+      }
+
+      function clearAll() {
+        searchInput.value = "";
+        document.querySelectorAll("[data-course-filter]").forEach((s) => (s.value = ""));
+        applyFilters();
+      }
+
+      document.getElementById("applyFilters").addEventListener("click", applyFilters);
+      document.getElementById("clearFilters").addEventListener("click", clearAll);
+      document.getElementById("clearFiltersEmpty").addEventListener("click", clearAll);
+      document.querySelectorAll("[data-course-filter]").forEach((s) => s.addEventListener("change", applyFilters));
+      searchInput.addEventListener("input", applyFilters);
+
+      document.getElementById("sortCourses").addEventListener("change", (e) => {
+        const sorted = [...items].sort((a, b) => {
+          const pa = parseFloat(a.dataset.price), pb = parseFloat(b.dataset.price);
+          const ra = parseFloat(a.dataset.rating), rb = parseFloat(b.dataset.rating);
+          switch (e.target.value) {
+            case "rating": return rb - ra;
+            case "price-low": return pa - pb;
+            case "price-high": return pb - pa;
+            default: return 0;
+          }
+        });
+        sorted.forEach((el) => grid.appendChild(el));
+      });
+
+      document.querySelectorAll("[data-enroll]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          IGA.confirm("Enroll in this course?", "Sign in or create an account to continue.").then((r) => {
+            if (r.isConfirmed) window.location.href = "auth/login.html";
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-wishlist]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.classList.toggle("active");
+          const on = btn.classList.contains("active");
+          btn.innerHTML = on
+            ? '<i class="fas fa-heart text-danger"></i>'
+            : '<i class="far fa-heart"></i>';
+          IGA.toast(on ? "Added to wishlist" : "Removed from wishlist");
+        });
+      });
+
+      applyFilters();
+    });
+  </script>
+</body>
+</html>

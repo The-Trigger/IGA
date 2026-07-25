@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Assignments — IGA Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" />
+  <link rel="stylesheet" href="../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+</head>
+<body class="dashboard-body">
+  <a class="visually-hidden-focusable" href="#mainContent">Skip to content</a>
+
+  <aside id="igaSidebar" class="iga-sidebar">
+    <a href="dashboard.html" class="sidebar-brand">
+      <span class="iga-logo">IGA</span>
+      <span class="brand-text">Student Portal</span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Student navigation">
+
+    <div class="nav-section">Learn</div>
+    <a href="dashboard.html" class="nav-link"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+    <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+    <a href="player.html" class="nav-link"><i class="fas fa-circle-play"></i><span>Course Player</span></a>
+  
+
+    <div class="nav-section">Assess</div>
+    <a href="assignments.html" class="nav-link active"><i class="fas fa-file-lines"></i><span>Assignments</span></a>
+    <a href="quizzes.html" class="nav-link"><i class="fas fa-clipboard-question"></i><span>Quizzes</span></a>
+    <a href="past-exams.html" class="nav-link"><i class="fas fa-scroll"></i><span>Past Exams</span></a>
+    <a href="plagiarism.html" class="nav-link"><i class="fas fa-magnifying-glass-chart"></i><span>Plagiarism</span></a>
+    <a href="proctoring.html" class="nav-link"><i class="fas fa-shield-halved"></i><span>Proctoring</span></a>
+  
+
+    <div class="nav-section">AI Tools</div>
+    <a href="ai-tutor.html" class="nav-link"><i class="fas fa-robot"></i><span>AI Tutor</span></a>
+    <a href="analytics.html" class="nav-link"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
+  
+
+    <div class="nav-section">Community</div>
+    <a href="forums.html" class="nav-link"><i class="fas fa-comments"></i><span>Forums</span></a>
+    <a href="messaging.html" class="nav-link"><i class="fas fa-envelope"></i><span>Messages</span></a>
+  
+
+    <div class="nav-section">Career</div>
+    <a href="career.html" class="nav-link"><i class="fas fa-briefcase"></i><span>Career Center</span></a>
+    <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  
+
+    <div class="nav-section">Account</div>
+    <a href="profile.html" class="nav-link"><i class="fas fa-user-gear"></i><span>Profile</span></a>
+  
+    </nav>
+    <div class="p-3 border-top">
+      <a href="../../index.html" class="nav-link"><i class="fas fa-arrow-left"></i><span>Back to site</span></a>
+    </div>
+  </aside>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="iga-main">
+    <header id="igaTopbar" class="iga-topbar">
+      <div class="d-flex align-items-center gap-2">
+        <button id="sidebarToggle" class="btn btn-iga-ghost" type="button" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <form class="d-none d-md-flex align-items-center gap-2 ms-2" data-iga-search="courses.html" role="search">
+          <div class="input-group input-group-sm" style="min-width: 240px;">
+            <span class="input-group-text bg-transparent border-end-0"><i class="fas fa-search text-muted"></i></span>
+            <input type="search" class="form-control border-start-0" placeholder="Search courses, lessons…" aria-label="Search" />
+          </div>
+        </form>
+      </div>
+      <div class="d-flex align-items-center gap-2 gap-md-3">
+        <div class="dropdown">
+          <button class="btn btn-iga-ghost position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+            <i class="fas fa-bell"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:0.6rem;">3</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 p-0" style="min-width: 300px;">
+            <li class="px-3 py-2 border-bottom fw-bold small">Notifications</li>
+            <li><a class="dropdown-item py-2 small" href="#"><i class="fas fa-circle text-success me-2" style="font-size:0.5rem;"></i>Live class starts in 30 min</a></li>
+            <li><a class="dropdown-item py-2 small" href="#"><i class="fas fa-circle text-warning me-2" style="font-size:0.5rem;"></i>Assignment due tomorrow</a></li>
+            <li><a class="dropdown-item py-2 small" href="#"><i class="fas fa-circle text-primary me-2" style="font-size:0.5rem;"></i>New forum reply on your question</a></li>
+          </ul>
+        </div>
+        <button class="btn btn-iga-ghost theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+        <div class="dropdown">
+          <button class="btn btn-iga-ghost d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="rounded-circle bg-success text-white d-grid place-items-center" style="width:36px;height:36px;font-weight:700;">AM</span>
+            <span class="d-none d-lg-inline small fw-semibold">Aline M.</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+            <li><a class="dropdown-item" href="certificates.html"><i class="fas fa-certificate me-2"></i>Certificates</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item" href="../../pages/auth/login.html"><i class="fas fa-right-from-bracket me-2"></i>Sign out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent" class="iga-content">
+      <nav class="breadcrumb-dash" aria-label="Breadcrumb">
+        <a href="dashboard.html">Student</a> / <span>Assignments</span>
+      </nav>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4" data-aos="fade-up">
+        <div><h2 class="h4 mb-1">Assignments</h2><p class="text-muted mb-0">Submit work, track grades, and review AI integrity checks</p></div>
+        <button class="btn btn-iga" type="button" data-bs-toggle="modal" data-bs-target="#uploadModal"><i class="fas fa-upload me-1"></i> Upload submission</button>
+      </div>
+      <div class="alert alert-warning border-0 small mb-4" data-aos="fade-up"><i class="fas fa-robot me-2"></i><strong>AI-content estimate:</strong> Submissions are scanned for AI-generated text patterns. Keep citations clear and add your own analysis.</div>
+      <div class="iga-card iga-card-static mb-4" data-aos="fade-up">
+        <h6 class="mb-3">Submit assignment</h6>
+        <div class="row g-3">
+          <div class="col-md-4"><select class="form-select"><option>API Portfolio — Web Dev</option><option>ER Diagram — Databases</option></select></div>
+          <div class="col-md-5"><input type="file" class="form-control" id="assignmentUpload" accept=".pdf,.doc,.docx,.zip" /></div>
+          <div class="col-md-3"><button class="btn btn-iga w-100" id="submitAssignment">Submit</button></div>
+        </div>
+      </div>
+      <div class="iga-card iga-card-static" data-aos="fade-up">
+        <h6 class="mb-3">All assignments</h6>
+        <div class="table-responsive">
+          <table class="table table-iga datatable w-100">
+            <thead><tr><th>Assignment</th><th>Course</th><th>Due</th><th>Status</th><th>Grade</th><th>Plagiarism</th><th>AI %</th></tr></thead>
+            <tbody>
+              <tr><td>API Portfolio</td><td>Web Dev</td><td>Jul 15</td><td><span class="badge bg-warning text-dark">Pending</span></td><td>—</td><td><div class="similarity-bar" style="width:100px"><div class="fill bg-success" style="width:8%"></div></div><small>8%</small></td><td><small>12% est.</small></td></tr>
+              <tr><td>Normalization essay</td><td>Databases</td><td>Jul 1</td><td><span class="badge bg-success">Graded</span></td><td><strong>92%</strong></td><td><div class="similarity-bar" style="width:100px"><div class="fill bg-success" style="width:5%"></div></div><small>5%</small></td><td><small>4% est.</small></td></tr>
+              <tr><td>ML model report</td><td>Machine Learning</td><td>Jun 20</td><td><span class="badge bg-success">Graded</span></td><td><strong>88%</strong></td><td><div class="similarity-bar" style="width:100px"><div class="fill bg-warning" style="width:22%"></div></div><small>22%</small></td><td><small>18% est.</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="row g-4 mt-2">
+        <div class="col-lg-6" data-aos="fade-up"><div class="iga-card iga-card-static"><h6 class="mb-3">Submission history</h6><ul class="list-unstyled small mb-0"><li class="py-2 border-bottom">Jul 10 — API Portfolio v2.pdf <span class="text-muted">(revised)</span></li><li class="py-2 border-bottom">Jul 8 — API Portfolio v1.pdf</li><li class="py-2">Jun 28 — Normalization essay.docx <span class="badge bg-success">Accepted</span></li></ul></div></div>
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="50"><div class="iga-card iga-card-static"><h6 class="mb-3">Instructor feedback</h6><p class="small"><strong>Database Systems:</strong> Excellent explanation of 3NF. Consider adding a real-world denormalization trade-off example.</p><p class="small mb-0"><strong>Machine Learning:</strong> Strong methodology; improve confusion matrix interpretation.</p></div></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/charts.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>

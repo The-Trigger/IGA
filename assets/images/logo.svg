@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IGA logo">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b117"/>
+      <stop offset="100%" stop-color="#048a12"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <path d="M18 44V20h8.5c5.2 0 8.5 2.8 8.5 7.2 0 3.2-1.6 5.4-4.2 6.4L38 44h-7.5l-5.8-9.2H26V44H18zm8-14.8h2.8c1.8 0 2.8-.9 2.8-2.4S30.6 24 28.8 24H26v5.2z" fill="#fff"/>
+  <rect x="42" y="38" width="6" height="6" rx="1.5" fill="#FFC107"/>
+</svg>

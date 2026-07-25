@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moderation | IGA Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" />
+  <link rel="stylesheet" href="../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+</head>
+<body class="dashboard-body">
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <aside class="iga-sidebar" id="igaSidebar" aria-label="Admin navigation">
+    <a href="dashboard.html" class="sidebar-brand"><span class="iga-logo">IGA</span><span class="brand-text">Admin Portal</span></a>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Overview</div>
+      <a href="dashboard.html" class="nav-link"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+      <div class="nav-section">Manage</div>
+      <a href="users.html" class="nav-link"><i class="fas fa-users"></i><span>Users</span></a>
+      <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+      <a href="categories.html" class="nav-link"><i class="fas fa-folder-tree"></i><span>Categories</span></a>
+      <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+      <a href="moderation.html" class="nav-link active"><i class="fas fa-shield-halved"></i><span>Moderation</span></a>
+      <div class="nav-section">Finance</div>
+      <a href="payments.html" class="nav-link"><i class="fas fa-credit-card"></i><span>Payments</span></a>
+      <a href="reports.html" class="nav-link"><i class="fas fa-chart-pie"></i><span>Reports</span></a>
+      <div class="nav-section">System</div>
+      <a href="notifications.html" class="nav-link"><i class="fas fa-bell"></i><span>Notifications</span></a>
+      <a href="audit-logs.html" class="nav-link"><i class="fas fa-list-check"></i><span>Audit Logs</span></a>
+      <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+      <div class="nav-section">AI</div>
+      <a href="ai-settings.html" class="nav-link"><i class="fas fa-robot"></i><span>AI Settings</span></a>
+    </nav>
+    <div class="p-3 border-top border-secondary-subtle">
+      <a href="../auth/login.html" class="nav-link text-danger"><i class="fas fa-right-from-bracket"></i><span>Logout</span></a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="iga-main">
+    <header class="iga-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-iga-ghost" type="button" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <nav class="breadcrumb-dash mb-0"><span class="text-muted">Admin</span> / <strong>Moderation</strong></nav>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        <div class="dropdown">
+          <button class="btn btn-iga-ghost dropdown-toggle" type="button" data-bs-toggle="dropdown"><i class="fas fa-user-shield me-1"></i> Admin</button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item text-danger" href="../auth/login.html">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="iga-content" id="main">
+      <div class="mb-4">
+        <h4 class="mb-1">Content Moderation Queue</h4>
+        <p class="text-muted mb-0">Review flagged forum posts, comments, course content, and messages.</p>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-3">
+          <div class="stat-card">
+            <p class="stat-label">Pending Review</p>
+            <p class="stat-value">14</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <p class="stat-label">Resolved Today</p>
+            <p class="stat-value">8</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <p class="stat-label">High Priority</p>
+            <p class="stat-value text-danger">3</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <p class="stat-label">AI Auto-flagged</p>
+            <p class="stat-value">11</p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="nav nav-pills mb-4 gap-2" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#queueAll" type="button">All (14)</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#queueForum" type="button">Forum (6)</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#queueCourse" type="button">Courses (4)</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#queueMessages" type="button">Messages (4)</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="queueAll">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="iga-card iga-card-static border-warning border-start border-4">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge bg-danger">High</span>
+                  <span class="text-muted small">2 hrs ago</span>
+                </div>
+                <h6>Forum post — Web Dev Discussion</h6>
+                <p class="small text-muted mb-2">Reported by: jean.m@email.com · Reason: Harassment</p>
+                <blockquote class="small bg-light rounded p-2 mb-3">"This is completely wrong and you're wasting everyone's time…"</blockquote>
+                <div class="similarity-bar mb-2"><div class="fill bg-danger" style="width:87%"></div></div>
+                <small class="text-muted">AI toxicity score: 87%</small>
+                <div class="d-flex gap-2 mt-3">
+                  <button class="btn btn-sm btn-danger" onclick="modAction('remove')"><i class="fas fa-trash me-1"></i>Remove</button>
+                  <button class="btn btn-sm btn-warning" onclick="modAction('warn')"><i class="fas fa-exclamation-triangle me-1"></i>Warn User</button>
+                  <button class="btn btn-sm btn-iga-outline" onclick="modAction('dismiss')">Dismiss</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="iga-card iga-card-static">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge bg-warning text-dark">Medium</span>
+                  <span class="text-muted small">5 hrs ago</span>
+                </div>
+                <h6>Course content — ML Fundamentals</h6>
+                <p class="small text-muted mb-2">AI flagged: Possible copyright match</p>
+                <blockquote class="small bg-light rounded p-2 mb-3">Lesson 4 video transcript matches external source at 72% similarity.</blockquote>
+                <div class="similarity-bar mb-2"><div class="fill bg-warning" style="width:72%"></div></div>
+                <small class="text-muted">Similarity score: 72%</small>
+                <div class="d-flex gap-2 mt-3">
+                  <button class="btn btn-sm btn-danger" onclick="modAction('remove')">Remove content</button>
+                  <button class="btn btn-sm btn-iga" onclick="modAction('approve')">Approve</button>
+                  <button class="btn btn-sm btn-iga-outline" onclick="modAction('dismiss')">Dismiss</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="iga-card iga-card-static">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge bg-info">Low</span>
+                  <span class="text-muted small">1 day ago</span>
+                </div>
+                <h6>Direct message — spam report</h6>
+                <p class="small text-muted mb-2">Reported by: fatima.a@email.com</p>
+                <blockquote class="small bg-light rounded p-2 mb-3">"Click here for free courses at external-site.com…"</blockquote>
+                <div class="d-flex gap-2 mt-3">
+                  <button class="btn btn-sm btn-danger" onclick="modAction('remove')">Block sender</button>
+                  <button class="btn btn-sm btn-iga-outline" onclick="modAction('dismiss')">Dismiss</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="iga-card iga-card-static">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge bg-warning text-dark">Medium</span>
+                  <span class="text-muted small">1 day ago</span>
+                </div>
+                <h6>Forum reply — AI Tutor Tips</h6>
+                <p class="small text-muted mb-2">AI flagged: Off-topic promotion</p>
+                <blockquote class="small bg-light rounded p-2 mb-3">"DM me on Telegram for paid tutoring outside IGA…"</blockquote>
+                <div class="d-flex gap-2 mt-3">
+                  <button class="btn btn-sm btn-danger" onclick="modAction('remove')">Remove</button>
+                  <button class="btn btn-sm btn-warning" onclick="modAction('warn')">Warn User</button>
+                  <button class="btn btn-sm btn-iga-outline" onclick="modAction('dismiss')">Dismiss</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="queueForum">
+          <p class="text-muted">Showing 6 forum-related items. Use the All tab for the full queue.</p>
+        </div>
+        <div class="tab-pane fade" id="queueCourse">
+          <p class="text-muted">Showing 4 course content items pending review.</p>
+        </div>
+        <div class="tab-pane fade" id="queueMessages">
+          <p class="text-muted">Showing 4 flagged direct messages.</p>
+        </div>
+      </div>
+
+      <div class="iga-card iga-card-static mt-4">
+        <h5 class="mb-3">Moderation History</h5>
+        <div class="table-responsive">
+          <table class="table table-iga datatable w-100">
+            <thead>
+              <tr><th>Date</th><th>Content</th><th>Action</th><th>Moderator</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2026-03-10</td><td>Forum post #4421</td><td><span class="badge bg-danger">Removed</span></td><td>admin@iga.academy</td><td>Harassment policy</td></tr>
+              <tr><td>2026-03-09</td><td>Course lesson draft</td><td><span class="badge bg-success">Approved</span></td><td>admin@iga.academy</td><td>False positive</td></tr>
+              <tr><td>2026-03-08</td><td>User message</td><td><span class="badge bg-warning text-dark">Warning</span></td><td>admin@iga.academy</td><td>Spam — first offense</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+  <script>
+    function modAction(action) {
+      const labels = { remove: "Content removed", warn: "Warning sent to user", approve: "Content approved", dismiss: "Report dismissed" };
+      IGA.toast((labels[action] || "Action taken") + " (demo)", action === "remove" ? "warning" : "success");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Your IGA shopping cart — review courses and subscriptions before checkout." />
+  <title>Shopping Cart | IGA — Ikigugu Group Academy</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+  <style>
+    .cart-thumb {
+      width: 72px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--iga-primary-light), var(--iga-bg-muted));
+    }
+    .cart-table th { font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--iga-text-muted); }
+    .qty-input { width: 64px; text-align: center; }
+    .order-summary { position: sticky; top: 88px; }
+  </style>
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <nav class="navbar navbar-expand-lg iga-navbar glass sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="../../index.html">
+        <img src="../../assets/images/logo.svg" alt="" width="40" height="40" class="rounded" />
+        <span>Ikigugu Academy</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="../courses.html">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="../pricing.html">Pricing</a></li>
+          <li class="nav-item d-none d-lg-block">
+            <button class="search-trigger" type="button" data-cmdk-open aria-label="Open search (Ctrl+K)">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <span class="label">Search…</span>
+              <span class="cmdk-kbd">Ctrl K</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <a href="cart.html" class="btn btn-iga-ghost position-relative active" aria-label="Shopping cart, 3 items" aria-current="page">
+              <i class="fas fa-cart-shopping"></i>
+              <span class="cart-badge">3</span>
+            </a>
+          </li>
+          <li class="nav-item"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li>
+          <li class="nav-item"><a class="btn btn-iga-outline btn-sm" href="../auth/login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-3">
+          <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Cart</li>
+        </ol>
+      </nav>
+      <h1 class="display-brand mb-2">Shopping cart</h1>
+      <p class="mb-0 opacity-90">3 items · Review your selections before checkout.</p>
+    </div>
+  </header>
+
+  <main id="main" class="section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="iga-card iga-card-static p-0 overflow-hidden" data-aos="fade-up">
+            <div class="table-responsive">
+              <table class="table cart-table align-middle mb-0">
+                <caption class="visually-hidden">Items in your shopping cart</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Course</th>
+                    <th scope="col" class="text-center">Qty</th>
+                    <th scope="col" class="text-end">Price</th>
+                    <th scope="col"><span class="visually-hidden">Remove</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-3 py-2">
+                        <div class="cart-thumb d-grid place-items-center text-iga" aria-hidden="true"><i class="fas fa-code"></i></div>
+                        <div>
+                          <a href="../courses.html" class="fw-semibold text-decoration-none">Full-Stack Web Development</a>
+                          <p class="small text-muted mb-0">Lifetime access · Certificate included</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center">
+                      <label class="visually-hidden" for="qty1">Quantity for Full-Stack Web Development</label>
+                      <input type="number" class="form-control form-control-sm qty-input mx-auto" id="qty1" value="1" min="1" max="1" aria-label="Quantity" />
+                    </td>
+                    <td class="text-end fw-semibold">$89.00</td>
+                    <td class="text-end">
+                      <button type="button" class="btn btn-sm btn-iga-ghost text-danger" aria-label="Remove Full-Stack Web Development"><i class="fas fa-trash-can"></i></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-3 py-2">
+                        <div class="cart-thumb d-grid place-items-center text-iga" aria-hidden="true"><i class="fas fa-robot"></i></div>
+                        <div>
+                          <a href="../courses.html" class="fw-semibold text-decoration-none">AI &amp; Machine Learning Fundamentals</a>
+                          <p class="small text-muted mb-0">Lifetime access · AI tutor included</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center">
+                      <label class="visually-hidden" for="qty2">Quantity for AI course</label>
+                      <input type="number" class="form-control form-control-sm qty-input mx-auto" id="qty2" value="1" min="1" max="1" />
+                    </td>
+                    <td class="text-end fw-semibold">$79.00</td>
+                    <td class="text-end">
+                      <button type="button" class="btn btn-sm btn-iga-ghost text-danger" aria-label="Remove AI course"><i class="fas fa-trash-can"></i></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center gap-3 py-2">
+                        <div class="cart-thumb d-grid place-items-center text-gold" aria-hidden="true"><i class="fas fa-crown"></i></div>
+                        <div>
+                          <span class="fw-semibold">Premium Annual Plan</span>
+                          <p class="small text-muted mb-0">Subscription · Renews Jul 14, 2027</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-center">
+                      <label class="visually-hidden" for="qty3">Quantity for Premium Annual</label>
+                      <input type="number" class="form-control form-control-sm qty-input mx-auto" id="qty3" value="1" min="1" max="1" />
+                    </td>
+                    <td class="text-end fw-semibold">$149.00</td>
+                    <td class="text-end">
+                      <button type="button" class="btn btn-sm btn-iga-ghost text-danger" aria-label="Remove Premium Annual"><i class="fas fa-trash-can"></i></button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-3 border-top d-flex flex-wrap gap-2 justify-content-between align-items-center">
+              <a href="../courses.html" class="btn btn-iga-ghost btn-sm"><i class="fas fa-arrow-left me-1"></i>Continue shopping</a>
+              <button type="button" class="btn btn-iga-ghost btn-sm" id="clearCart">Clear cart</button>
+            </div>
+          </div>
+
+          <div class="iga-card iga-card-static p-4 mt-4" data-aos="fade-up" data-aos-delay="80">
+            <h2 class="h6 mb-3"><i class="fas fa-tag text-iga me-2" aria-hidden="true"></i>Promo code</h2>
+            <form class="row g-2" id="promoForm" aria-label="Apply promo code">
+              <div class="col-sm-8">
+                <label class="visually-hidden" for="promoCode">Promo code</label>
+                <input type="text" class="form-control" id="promoCode" placeholder="Enter code (e.g. LEARN20)" autocomplete="off" />
+              </div>
+              <div class="col-sm-4">
+                <button type="submit" class="btn btn-iga-outline w-100">Apply</button>
+              </div>
+            </form>
+            <p class="small text-muted mb-0 mt-2"><i class="fas fa-circle-info me-1"></i>Try <code>LEARN20</code> for 20% off courses.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="iga-card iga-card-static p-4 order-summary" data-aos="fade-up" data-aos-delay="120">
+            <h2 class="h5 mb-4">Order summary</h2>
+            <dl class="mb-0">
+              <div class="d-flex justify-content-between mb-2">
+                <dt class="text-muted fw-normal">Subtotal</dt>
+                <dd class="mb-0 fw-semibold" id="subtotal">$317.00</dd>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <dt class="text-muted fw-normal">Discount</dt>
+                <dd class="mb-0 text-iga" id="discount">−$0.00</dd>
+              </div>
+              <div class="d-flex justify-content-between mb-3">
+                <dt class="text-muted fw-normal">Tax (est.)</dt>
+                <dd class="mb-0" id="tax">$25.36</dd>
+              </div>
+              <div class="d-flex justify-content-between border-top pt-3 mb-4">
+                <dt class="fw-bold">Total</dt>
+                <dd class="mb-0 fw-bold fs-5 text-iga" id="total">$342.36</dd>
+              </div>
+            </dl>
+            <a href="checkout.html" class="btn btn-iga w-100 btn-lg mb-2">Proceed to checkout</a>
+            <p class="small text-muted text-center mb-0"><i class="fas fa-lock me-1"></i>Secure checkout · 30-day refund policy</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="iga-footer">
+    <div class="container">
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>&copy; 2026 Ikigugu Group Academy</span>
+        <span><a href="../contact.html">Contact</a> · <a href="invoices.html">Invoices</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script>
+    document.getElementById("promoForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = document.getElementById("promoCode").value.trim().toUpperCase();
+      if (code === "LEARN20") {
+        document.getElementById("discount").textContent = "−$33.60";
+        document.getElementById("total").textContent = "$308.76";
+        window.IGA?.toast?.("Promo code applied — 20% off courses!");
+      } else {
+        window.IGA?.toast?.("Invalid promo code", "error");
+      }
+    });
+    document.getElementById("clearCart")?.addEventListener("click", () => {
+      Swal.fire({ title: "Clear cart?", text: "Remove all items from your cart?", icon: "warning", showCancelButton: true, confirmButtonColor: "#198754" })
+        .then((r) => { if (r.isConfirmed) window.IGA?.toast?.("Cart cleared (demo)"); });
+    });
+  </script>
+</body>
+</html>

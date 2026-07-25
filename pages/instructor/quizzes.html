@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="IGA Quiz builder — question bank, AI generators for quizzes and exams." />
+  <title>Quizzes | IGA Instructor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+  <style>
+    .question-card { border:1px solid var(--iga-border); border-radius:var(--iga-radius-sm); padding:1rem; margin-bottom:.75rem; }
+    .question-type-badge { font-size:.7rem; }
+    .ai-gen-card { border:2px dashed var(--iga-primary); border-radius:var(--iga-radius); padding:1.25rem; text-align:center; background:var(--iga-primary-light); }
+  </style>
+</head>
+<body class="dashboard-body">
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <aside id="igaSidebar" class="iga-sidebar" aria-label="Instructor navigation">
+    <a href="dashboard.html" class="sidebar-brand">
+      <span class="iga-logo">IGA</span>
+      <span class="brand-text">Instructor</span>
+    </a>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Teaching</div>
+      <a href="dashboard.html" class="nav-link"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+      <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+      <a href="live.html" class="nav-link"><i class="fas fa-video"></i><span>Live Classroom</span></a>
+      <a href="assignments.html" class="nav-link"><i class="fas fa-file-pen"></i><span>Assignments</span></a>
+      <a href="quizzes.html" class="nav-link active" aria-current="page"><i class="fas fa-circle-question"></i><span>Quizzes</span></a>
+      <div class="nav-section">Insights</div>
+      <a href="ai-tools.html" class="nav-link"><i class="fas fa-wand-magic-sparkles"></i><span>AI Tools</span></a>
+      <a href="analytics.html" class="nav-link"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
+      <div class="nav-section">Portal</div>
+      <a href="../../index.html" class="nav-link"><i class="fas fa-globe"></i><span>Public Site</span></a>
+      <a href="../student/dashboard.html" class="nav-link"><i class="fas fa-user-graduate"></i><span>Student Demo</span></a>
+    </nav>
+    <div class="p-3 border-top border-secondary-subtle">
+      <div class="d-flex align-items-center gap-2">
+        <div class="iga-logo" style="width:36px;height:36px;font-size:.75rem">SM</div>
+        <div class="small brand-text">
+          <div class="fw-bold">Dr. Sarah Mwangi</div>
+          <div class="text-muted">Senior Instructor</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="iga-main">
+    <header class="iga-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button id="sidebarToggle" class="btn btn-iga-ghost" type="button" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <div>
+          <h1 class="h5 mb-0 fw-bold">Quizzes &amp; Exams</h1>
+          <nav class="breadcrumb-dash mb-0" aria-label="Breadcrumb"><a href="dashboard.html">Dashboard</a> / Quizzes</nav>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        <button class="btn btn-iga btn-sm" data-bs-toggle="modal" data-bs-target="#createQuizModal"><i class="fas fa-plus me-1"></i> New Quiz</button>
+      </div>
+    </header>
+
+    <main id="main" class="iga-content">
+      <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="row g-3">
+            <div class="col-sm-4">
+              <div class="stat-card iga-card-static">
+                <div class="stat-value">24</div>
+                <div class="stat-label">Active Quizzes</div>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="stat-card iga-card-static">
+                <div class="stat-value">342</div>
+                <div class="stat-label">Question Bank</div>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="stat-card iga-card-static">
+                <div class="stat-value">76%</div>
+                <div class="stat-label">Avg. Pass Rate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="ai-gen-card h-100 d-flex flex-column justify-content-center">
+            <i class="fas fa-wand-magic-sparkles fa-2x text-success mb-2"></i>
+            <h3 class="h6 fw-bold">AI Quiz Generators</h3>
+            <p class="small text-muted mb-3">Create quizzes, mock exams, and answer keys instantly</p>
+            <div class="d-flex flex-wrap gap-2 justify-content-center">
+              <button class="btn btn-iga btn-sm" data-ai-generate="Quiz">AI Quiz</button>
+              <button class="btn btn-iga-outline btn-sm" data-ai-generate="Mock Exam">Mock Exam</button>
+              <button class="btn btn-iga-outline btn-sm" data-ai-generate="Exam Paper">Exam Paper</button>
+              <button class="btn btn-iga-outline btn-sm" data-ai-generate="Answer Key">Answer Key</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="aiOutput" class="ai-panel mb-4"></div>
+
+      <ul class="nav nav-tabs player-tabs mb-4" role="tablist">
+        <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabQuizzes" type="button" role="tab">Quizzes</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabBank" type="button" role="tab">Question Bank</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabExams" type="button" role="tab">Exams</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="tabQuizzes" role="tabpanel">
+          <div class="iga-card iga-card-static">
+            <div class="table-responsive">
+              <table class="table table-iga datatable align-middle w-100">
+                <thead>
+                  <tr>
+                    <th>Quiz</th>
+                    <th>Course</th>
+                    <th>Questions</th>
+                    <th>Attempts</th>
+                    <th>Avg. Score</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-semibold">ML Fundamentals — Week 3</td>
+                    <td>Machine Learning</td>
+                    <td>15</td>
+                    <td>28 / 35</td>
+                    <td>82%</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#editQuizModal"><i class="fas fa-pen"></i></button>
+                        <button class="btn btn-outline-secondary"><i class="fas fa-chart-bar"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-semibold">React Hooks Check</td>
+                    <td>Web Development</td>
+                    <td>10</td>
+                    <td>40 / 45</td>
+                    <td>74%</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-success"><i class="fas fa-pen"></i></button>
+                        <button class="btn btn-outline-secondary"><i class="fas fa-chart-bar"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-semibold">SQL Basics Review</td>
+                    <td>Database Systems</td>
+                    <td>20</td>
+                    <td>52 / 52</td>
+                    <td>88%</td>
+                    <td><span class="badge bg-primary">Closed</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-success"><i class="fas fa-pen"></i></button>
+                        <button class="btn btn-outline-secondary"><i class="fas fa-chart-bar"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="tabBank" role="tabpanel">
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div class="iga-card iga-card-static">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h3 class="h6 fw-bold mb-0">Question Bank</h3>
+                  <div class="d-flex gap-2">
+                    <select class="form-select form-select-sm" style="width:auto" aria-label="Filter topic">
+                      <option>All Topics</option>
+                      <option>Supervised Learning</option>
+                      <option>Neural Networks</option>
+                      <option>SQL</option>
+                    </select>
+                    <button class="btn btn-iga btn-sm" data-bs-toggle="modal" data-bs-target="#addQuestionModal"><i class="fas fa-plus"></i></button>
+                  </div>
+                </div>
+
+                <div class="question-card">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="badge bg-success question-type-badge">Multiple Choice</span>
+                    <small class="text-muted">Supervised Learning · Difficulty: Medium</small>
+                  </div>
+                  <p class="mb-2 fw-semibold">Which algorithm is best suited for predicting a continuous target variable?</p>
+                  <ul class="small text-muted mb-0">
+                    <li>A) Logistic Regression</li>
+                    <li>B) Linear Regression ✓</li>
+                    <li>C) K-Means Clustering</li>
+                    <li>D) Naive Bayes</li>
+                  </ul>
+                </div>
+
+                <div class="question-card">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="badge bg-info question-type-badge">True / False</span>
+                    <small class="text-muted">Neural Networks · Difficulty: Easy</small>
+                  </div>
+                  <p class="mb-0 fw-semibold">ReLU activation can cause the dying ReLU problem when inputs are consistently negative. <span class="text-success">True</span></p>
+                </div>
+
+                <div class="question-card">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="badge bg-warning text-dark question-type-badge">Short Answer</span>
+                    <small class="text-muted">SQL · Difficulty: Hard</small>
+                  </div>
+                  <p class="mb-0 fw-semibold">Explain the difference between INNER JOIN and LEFT JOIN with an example query.</p>
+                </div>
+
+                <div class="question-card">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="badge bg-secondary question-type-badge">Essay</span>
+                    <small class="text-muted">Model Evaluation · Difficulty: Hard</small>
+                  </div>
+                  <p class="mb-0 fw-semibold">Compare precision, recall, and F1-score. When would you prioritize recall over precision?</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="iga-card iga-card-static">
+                <h3 class="h6 fw-bold mb-3">AI Question Generators</h3>
+                <div class="d-grid gap-2">
+                  <button class="btn btn-iga-outline btn-sm text-start" data-ai-generate="Multiple Choice Questions"><i class="fas fa-list-check me-2"></i>Generate MCQs</button>
+                  <button class="btn btn-iga-outline btn-sm text-start" data-ai-generate="True/False Questions"><i class="fas fa-toggle-on me-2"></i>Generate True/False</button>
+                  <button class="btn btn-iga-outline btn-sm text-start" data-ai-generate="Short Answer Questions"><i class="fas fa-align-left me-2"></i>Generate Short Answer</button>
+                  <button class="btn btn-iga-outline btn-sm text-start" data-ai-generate="Essay Questions"><i class="fas fa-file-lines me-2"></i>Generate Essay Questions</button>
+                  <button class="btn btn-iga btn-sm text-start" data-ai-generate="Full Question Bank"><i class="fas fa-database me-2"></i>Populate Question Bank</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="tabExams" role="tabpanel">
+          <div class="iga-card iga-card-static">
+            <div class="table-responsive">
+              <table class="table table-iga align-middle">
+                <thead>
+                  <tr><th>Exam</th><th>Course</th><th>Duration</th><th>Questions</th><th>Proctored</th><th>Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-semibold">ML Midterm Exam</td>
+                    <td>Machine Learning</td>
+                    <td>90 min</td>
+                    <td>40</td>
+                    <td><i class="fas fa-shield-halved text-success"></i> Yes</td>
+                    <td>Jul 20, 2026</td>
+                    <td>
+                      <button class="btn btn-iga-outline btn-sm" data-ai-generate="Exam Paper">AI Paper</button>
+                      <button class="btn btn-iga-outline btn-sm" data-ai-generate="Answer Key">Answer Key</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-semibold">Web Dev Final</td>
+                    <td>Web Development</td>
+                    <td>120 min</td>
+                    <td>50</td>
+                    <td><i class="fas fa-shield-halved text-success"></i> Yes</td>
+                    <td>Aug 5, 2026</td>
+                    <td>
+                      <button class="btn btn-iga-outline btn-sm" data-ai-generate="Exam Paper">AI Paper</button>
+                      <button class="btn btn-iga-outline btn-sm" data-ai-generate="Answer Key">Answer Key</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-semibold">SQL Practice Mock</td>
+                    <td>Database Systems</td>
+                    <td>60 min</td>
+                    <td>25</td>
+                    <td><i class="fas fa-shield-halved text-muted"></i> No</td>
+                    <td>Jul 25, 2026</td>
+                    <td>
+                      <button class="btn btn-iga-outline btn-sm" data-ai-generate="Mock Exam">Mock Exam</button>
+                      <button class="btn btn-iga-outline btn-sm" data-ai-generate="Answer Key">Answer Key</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create Quiz Modal -->
+  <div class="modal fade" id="createQuizModal" tabindex="-1" aria-labelledby="createQuizLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="createQuizLabel">Create Quiz</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label class="form-label" for="quizTitle">Quiz Title</label>
+                <input type="text" class="form-control" id="quizTitle" required />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="quizCourse">Course</label>
+                <select class="form-select" id="quizCourse" required>
+                  <option>Machine Learning</option>
+                  <option>Web Development</option>
+                  <option>Database Systems</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="quizTime">Time Limit (min)</label>
+                <input type="number" class="form-control" id="quizTime" value="30" min="5" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="quizAttempts">Max Attempts</label>
+                <input type="number" class="form-control" id="quizAttempts" value="2" min="1" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="quizPass">Pass Score (%)</label>
+                <input type="number" class="form-control" id="quizPass" value="70" min="0" max="100" />
+              </div>
+              <div class="col-12">
+                <button type="button" class="btn btn-iga btn-sm" data-ai-generate="Quiz"><i class="fas fa-robot me-1"></i> AI Generate Quiz from Course Content</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-iga" id="createQuizBtn">Create Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Question Modal -->
+  <div class="modal fade" id="addQuestionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title h5">Add Question</h2><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <label class="form-label">Question Type</label>
+          <select class="form-select mb-3">
+            <option>Multiple Choice</option>
+            <option>True / False</option>
+            <option>Short Answer</option>
+            <option>Essay</option>
+          </select>
+          <label class="form-label">Question Text</label>
+          <textarea class="form-control mb-3" rows="3"></textarea>
+          <button type="button" class="btn btn-iga-outline btn-sm" data-ai-generate="Question">AI Suggest Question</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-iga" data-bs-dismiss="modal">Add to Bank</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Quiz Modal -->
+  <div class="modal fade" id="editQuizModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title h5">Edit Quiz — ML Fundamentals Week 3</h2><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <p class="text-muted small">15 questions · Drag to reorder (demo)</p>
+          <div class="question-card"><span class="badge bg-success question-type-badge me-2">MCQ</span> Which algorithm is best for continuous targets?</div>
+          <div class="question-card"><span class="badge bg-info question-type-badge me-2">T/F</span> Overfitting means high training accuracy and low test accuracy.</div>
+          <div class="question-card"><span class="badge bg-warning text-dark question-type-badge me-2">Short</span> Define cross-validation in one sentence.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-iga-outline btn-sm" data-ai-generate="Quiz Questions">Add AI Questions</button>
+          <button type="button" class="btn btn-iga" data-bs-dismiss="modal">Save Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/charts.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+  <script>
+    document.getElementById("createQuizBtn")?.addEventListener("click", () => {
+      bootstrap.Modal.getInstance(document.getElementById("createQuizModal"))?.hide();
+      IGA.toast("Quiz created!", "success");
+    });
+  </script>
+</body>
+</html>

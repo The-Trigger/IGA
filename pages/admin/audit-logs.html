@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Audit Logs | IGA Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" />
+  <link rel="stylesheet" href="../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+</head>
+<body class="dashboard-body">
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <aside class="iga-sidebar" id="igaSidebar" aria-label="Admin navigation">
+    <a href="dashboard.html" class="sidebar-brand"><span class="iga-logo">IGA</span><span class="brand-text">Admin Portal</span></a>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Overview</div>
+      <a href="dashboard.html" class="nav-link"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+      <div class="nav-section">Manage</div>
+      <a href="users.html" class="nav-link"><i class="fas fa-users"></i><span>Users</span></a>
+      <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+      <a href="categories.html" class="nav-link"><i class="fas fa-folder-tree"></i><span>Categories</span></a>
+      <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+      <a href="moderation.html" class="nav-link"><i class="fas fa-shield-halved"></i><span>Moderation</span></a>
+      <div class="nav-section">Finance</div>
+      <a href="payments.html" class="nav-link"><i class="fas fa-credit-card"></i><span>Payments</span></a>
+      <a href="reports.html" class="nav-link"><i class="fas fa-chart-pie"></i><span>Reports</span></a>
+      <div class="nav-section">System</div>
+      <a href="notifications.html" class="nav-link"><i class="fas fa-bell"></i><span>Notifications</span></a>
+      <a href="audit-logs.html" class="nav-link active"><i class="fas fa-list-check"></i><span>Audit Logs</span></a>
+      <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+      <div class="nav-section">AI</div>
+      <a href="ai-settings.html" class="nav-link"><i class="fas fa-robot"></i><span>AI Settings</span></a>
+    </nav>
+    <div class="p-3 border-top border-secondary-subtle">
+      <a href="../auth/login.html" class="nav-link text-danger"><i class="fas fa-right-from-bracket"></i><span>Logout</span></a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="iga-main">
+    <header class="iga-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-iga-ghost" type="button" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <nav class="breadcrumb-dash mb-0"><span class="text-muted">Admin</span> / <strong>Audit Logs</strong></nav>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        <div class="dropdown">
+          <button class="btn btn-iga-ghost dropdown-toggle" type="button" data-bs-toggle="dropdown"><i class="fas fa-user-shield me-1"></i> Admin</button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item text-danger" href="../auth/login.html">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="iga-content" id="main">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <h4 class="mb-1">Audit Logs</h4>
+          <p class="text-muted mb-0">Track all administrative and security events.</p>
+        </div>
+        <button class="btn btn-iga-outline" onclick="IGA.toast('Audit log exported (demo)', 'success')"><i class="fas fa-download me-1"></i> Export</button>
+      </div>
+
+      <div class="iga-card iga-card-static mb-4">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label for="filterAction" class="form-label small">Action type</label>
+            <select class="form-select form-select-sm" id="filterAction">
+              <option value="">All actions</option>
+              <option>user.create</option>
+              <option>user.suspend</option>
+              <option>course.publish</option>
+              <option>settings.update</option>
+              <option>payment.refund</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label for="filterActor" class="form-label small">Actor</label>
+            <select class="form-select form-select-sm" id="filterActor">
+              <option value="">All actors</option>
+              <option>admin@iga.academy</option>
+              <option>system</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label for="filterSeverity" class="form-label small">Severity</label>
+            <select class="form-select form-select-sm" id="filterSeverity">
+              <option value="">All</option>
+              <option>info</option>
+              <option>warning</option>
+              <option>critical</option>
+            </select>
+          </div>
+          <div class="col-md-3 d-flex align-items-end">
+            <button class="btn btn-sm btn-iga w-100" onclick="IGA.toast('Filters applied (demo)')">Apply Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="iga-card iga-card-static">
+        <div class="table-responsive">
+          <table class="table table-iga datatable w-100" id="auditTable">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Actor</th>
+                <th>Action</th>
+                <th>Target</th>
+                <th>IP</th>
+                <th>Severity</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2026-03-10 14:32:01</td>
+                <td>admin@iga.academy</td>
+                <td><code>user.approve</code></td>
+                <td>Dr. Amara Nkosi</td>
+                <td>192.168.1.10</td>
+                <td><span class="badge bg-info">info</span></td>
+                <td>Instructor account approved</td>
+              </tr>
+              <tr>
+                <td>2026-03-10 14:18:44</td>
+                <td>admin@iga.academy</td>
+                <td><code>course.publish</code></td>
+                <td>Advanced React Patterns</td>
+                <td>192.168.1.10</td>
+                <td><span class="badge bg-info">info</span></td>
+                <td>Course published to catalog</td>
+              </tr>
+              <tr>
+                <td>2026-03-10 11:05:22</td>
+                <td>system</td>
+                <td><code>payment.refund</code></td>
+                <td>REF-439</td>
+                <td>—</td>
+                <td><span class="badge bg-warning text-dark">warning</span></td>
+                <td>Auto-refund processed $99.00</td>
+              </tr>
+              <tr>
+                <td>2026-03-09 22:14:08</td>
+                <td>admin@iga.academy</td>
+                <td><code>user.suspend</code></td>
+                <td>Prof. Elena Vasquez</td>
+                <td>192.168.1.10</td>
+                <td><span class="badge bg-warning text-dark">warning</span></td>
+                <td>Policy violation — spam content</td>
+              </tr>
+              <tr>
+                <td>2026-03-09 16:40:55</td>
+                <td>admin@iga.academy</td>
+                <td><code>settings.update</code></td>
+                <td>ai-settings</td>
+                <td>192.168.1.10</td>
+                <td><span class="badge bg-info">info</span></td>
+                <td>AI usage limit raised to 500/day</td>
+              </tr>
+              <tr>
+                <td>2026-03-08 09:12:33</td>
+                <td>unknown</td>
+                <td><code>auth.failed</code></td>
+                <td>admin@iga.academy</td>
+                <td>203.0.113.42</td>
+                <td><span class="badge bg-danger">critical</span></td>
+                <td>5 failed login attempts</td>
+              </tr>
+              <tr>
+                <td>2026-03-08 08:00:00</td>
+                <td>system</td>
+                <td><code>notification.send</code></td>
+                <td>all users</td>
+                <td>—</td>
+                <td><span class="badge bg-info">info</span></td>
+                <td>Maintenance announcement sent</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>

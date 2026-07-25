@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Career Center — IGA Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+</head>
+<body class="dashboard-body">
+  <a class="visually-hidden-focusable" href="#mainContent">Skip to content</a>
+
+  <aside id="igaSidebar" class="iga-sidebar">
+    <a href="dashboard.html" class="sidebar-brand">
+      <span class="iga-logo">IGA</span>
+      <span class="brand-text">Student Portal</span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Student navigation">
+
+    <div class="nav-section">Learn</div>
+    <a href="dashboard.html" class="nav-link"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+    <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+    <a href="player.html" class="nav-link"><i class="fas fa-circle-play"></i><span>Course Player</span></a>
+  
+
+    <div class="nav-section">Assess</div>
+    <a href="assignments.html" class="nav-link"><i class="fas fa-file-lines"></i><span>Assignments</span></a>
+    <a href="quizzes.html" class="nav-link"><i class="fas fa-clipboard-question"></i><span>Quizzes</span></a>
+    <a href="past-exams.html" class="nav-link"><i class="fas fa-scroll"></i><span>Past Exams</span></a>
+    <a href="plagiarism.html" class="nav-link"><i class="fas fa-magnifying-glass-chart"></i><span>Plagiarism</span></a>
+    <a href="proctoring.html" class="nav-link"><i class="fas fa-shield-halved"></i><span>Proctoring</span></a>
+  
+
+    <div class="nav-section">AI Tools</div>
+    <a href="ai-tutor.html" class="nav-link"><i class="fas fa-robot"></i><span>AI Tutor</span></a>
+    <a href="analytics.html" class="nav-link"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
+  
+
+    <div class="nav-section">Community</div>
+    <a href="forums.html" class="nav-link"><i class="fas fa-comments"></i><span>Forums</span></a>
+    <a href="messaging.html" class="nav-link"><i class="fas fa-envelope"></i><span>Messages</span></a>
+  
+
+    <div class="nav-section">Career</div>
+    <a href="career.html" class="nav-link active"><i class="fas fa-briefcase"></i><span>Career Center</span></a>
+    <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  
+
+    <div class="nav-section">Account</div>
+    <a href="profile.html" class="nav-link"><i class="fas fa-user-gear"></i><span>Profile</span></a>
+  
+    </nav>
+    <div class="p-3 border-top">
+      <a href="../../index.html" class="nav-link"><i class="fas fa-arrow-left"></i><span>Back to site</span></a>
+    </div>
+  </aside>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="iga-main">
+    <header id="igaTopbar" class="iga-topbar">
+      <div class="d-flex align-items-center gap-2">
+        <button id="sidebarToggle" class="btn btn-iga-ghost" type="button" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <form class="d-none d-md-flex align-items-center gap-2 ms-2" data-iga-search="courses.html" role="search">
+          <div class="input-group input-group-sm" style="min-width: 240px;">
+            <span class="input-group-text bg-transparent border-end-0"><i class="fas fa-search text-muted"></i></span>
+            <input type="search" class="form-control border-start-0" placeholder="Search courses, lessons…" aria-label="Search" />
+          </div>
+        </form>
+      </div>
+      <div class="d-flex align-items-center gap-2 gap-md-3">
+        <div class="dropdown">
+          <button class="btn btn-iga-ghost position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+            <i class="fas fa-bell"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:0.6rem;">3</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 p-0" style="min-width: 300px;">
+            <li class="px-3 py-2 border-bottom fw-bold small">Notifications</li>
+            <li><a class="dropdown-item py-2 small" href="#"><i class="fas fa-circle text-success me-2" style="font-size:0.5rem;"></i>Live class starts in 30 min</a></li>
+            <li><a class="dropdown-item py-2 small" href="#"><i class="fas fa-circle text-warning me-2" style="font-size:0.5rem;"></i>Assignment due tomorrow</a></li>
+            <li><a class="dropdown-item py-2 small" href="#"><i class="fas fa-circle text-primary me-2" style="font-size:0.5rem;"></i>New forum reply on your question</a></li>
+          </ul>
+        </div>
+        <button class="btn btn-iga-ghost theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+        <div class="dropdown">
+          <button class="btn btn-iga-ghost d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="rounded-circle bg-success text-white d-grid place-items-center" style="width:36px;height:36px;font-weight:700;">AM</span>
+            <span class="d-none d-lg-inline small fw-semibold">Aline M.</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+            <li><a class="dropdown-item" href="certificates.html"><i class="fas fa-certificate me-2"></i>Certificates</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item" href="../../pages/auth/login.html"><i class="fas fa-right-from-bracket me-2"></i>Sign out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent" class="iga-content">
+      <nav class="breadcrumb-dash" aria-label="Breadcrumb">
+        <a href="dashboard.html">Student</a> / <span>Career Center</span>
+      </nav>
+
+      <div class="mb-4" data-aos="fade-up"><h2 class="h4 mb-1">Career center</h2><p class="text-muted mb-0">AI career coach, resume builder, jobs & interview prep</p></div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="iga-card iga-card-static mb-4" data-aos="fade-up">
+            <h5 class="mb-3"><i class="fas fa-robot text-success me-2"></i>AI career coach</h5>
+            <p class="small text-muted">Based on your courses and quiz performance, you're on track for full-stack roles.</p>
+            <button class="btn btn-iga btn-sm" data-ai-generate="Career plan">Generate career plan</button>
+            <div id="aiOutput" class="ai-panel mt-3 mb-0"><p class="small mb-0">Focus next: system design basics, one portfolio project with CI/CD, and mock interviews.</p></div>
+          </div>
+          <div class="iga-card iga-card-static" data-aos="fade-up">
+            <h5 class="mb-3">Resume builder</h5>
+            <form class="row g-2">
+              <div class="col-12"><input class="form-control form-control-sm" placeholder="Full name" value="Aline Mukamana" /></div>
+              <div class="col-md-6"><input class="form-control form-control-sm" placeholder="Target role" value="Junior Full-Stack Developer" /></div>
+              <div class="col-md-6"><input class="form-control form-control-sm" placeholder="Location" value="Kigali, Rwanda" /></div>
+              <div class="col-12"><textarea class="form-control form-control-sm" rows="3" placeholder="Skills">React, Node.js, PostgreSQL, REST APIs, Git</textarea></div>
+              <div class="col-12"><button type="button" class="btn btn-iga-gold btn-sm" data-ai-generate="Resume">AI polish resume</button></div>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="iga-card iga-card-static mb-4" data-aos="fade-up">
+            <h5 class="mb-3">Portfolio</h5>
+            <div class="row g-2">
+              <div class="col-6"><div class="border rounded p-3 text-center small"><i class="fas fa-globe fa-2x text-success mb-2"></i><br>E-commerce API</div></div>
+              <div class="col-6"><div class="border rounded p-3 text-center small"><i class="fas fa-chart-line fa-2x text-warning mb-2"></i><br>Analytics dashboard</div></div>
+            </div>
+          </div>
+          <div class="iga-card iga-card-static mb-4" data-aos="fade-up">
+            <h5 class="mb-3">Internships & jobs</h5>
+            <div class="d-flex justify-content-between py-2 border-bottom small"><div><strong>Frontend Intern — TechHub RW</strong><br><span class="text-muted">Remote · 3 months</span></div><button class="btn btn-sm btn-outline-success">Apply</button></div>
+            <div class="d-flex justify-content-between py-2 border-bottom small"><div><strong>Junior Developer — Ikigugu Labs</strong><br><span class="text-muted">Kigali · Full-time</span></div><button class="btn btn-sm btn-outline-success">Apply</button></div>
+            <div class="d-flex justify-content-between py-2 small"><div><strong>Data Analyst Trainee</strong><br><span class="text-muted">Hybrid</span></div><button class="btn btn-sm btn-outline-success">Apply</button></div>
+          </div>
+          <div class="iga-card iga-card-static" data-aos="fade-up">
+            <h5 class="mb-3">Interview prep</h5>
+            <div class="row g-2">
+              <div class="col-4"><div class="tool-tile py-3"><i class="fas fa-comments"></i><span class="small d-block">Mock interview</span></div></div>
+              <div class="col-4"><div class="tool-tile py-3"><i class="fas fa-code"></i><span class="small d-block">Coding drills</span></div></div>
+              <div class="col-4"><div class="tool-tile py-3"><i class="fas fa-building"></i><span class="small d-block">Company research</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/charts.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>

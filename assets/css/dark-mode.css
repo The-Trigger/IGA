@@ -1,0 +1,82 @@
+/* Dark mode extras — variables handled in variables.css */
+
+[data-theme="dark"] .btn-outline-secondary {
+  color: var(--iga-text);
+  border-color: var(--iga-border);
+}
+
+[data-theme="dark"] .modal-content {
+  background: var(--iga-surface);
+  color: var(--iga-text);
+  border-color: var(--iga-border);
+}
+
+[data-theme="dark"] .dropdown-menu {
+  background: var(--iga-surface);
+  border-color: var(--iga-border);
+}
+
+[data-theme="dark"] .dropdown-item {
+  color: var(--iga-text);
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+  background: var(--iga-bg-muted);
+  color: var(--iga-primary);
+}
+
+[data-theme="dark"] .list-group-item {
+  background: var(--iga-surface);
+  color: var(--iga-text);
+  border-color: var(--iga-border);
+}
+
+[data-theme="dark"] .table {
+  --bs-table-bg: var(--iga-surface);
+  --bs-table-color: var(--iga-text);
+  --bs-table-border-color: var(--iga-border);
+  --bs-table-striped-bg: var(--iga-bg-muted);
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background: var(--iga-bg-soft);
+  border-color: var(--iga-border);
+  color: var(--iga-text);
+}
+
+[data-theme="dark"] .accordion-item,
+[data-theme="dark"] .accordion-button {
+  background: var(--iga-surface);
+  color: var(--iga-text);
+}
+
+[data-theme="dark"] .accordion-button:not(.collapsed) {
+  background: var(--iga-primary-light);
+  color: #d1e7dd;
+}
+
+[data-theme="dark"] .text-muted {
+  color: var(--iga-text-muted) !important;
+}
+
+[data-theme="dark"] .card {
+  background: var(--iga-surface);
+  border-color: var(--iga-border);
+  color: var(--iga-text);
+}
+
+[data-theme="dark"] .nav-tabs .nav-link {
+  color: var(--iga-text-muted);
+}
+
+[data-theme="dark"] .page-link {
+  background: var(--iga-surface);
+  border-color: var(--iga-border);
+  color: var(--iga-text);
+}
+
+[data-theme="dark"] .page-item.active .page-link {
+  background: var(--iga-primary);
+  border-color: var(--iga-primary);
+}

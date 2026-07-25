@@ -1,0 +1,9 @@
+# IGA — Apache helpers (Laragon)
+DirectoryIndex index.php index.html
+
+RewriteEngine On
+
+# Serve PHP twin when .html is requested and .php exists
+RewriteCond %{REQUEST_FILENAME} \.html$
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -f
+RewriteRule ^(.+)\.html$ $1.php [L]

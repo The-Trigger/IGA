@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="IGA student analytics — progress, attendance, grades, and risk prediction." />
+  <title>Student Analytics | IGA Instructor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+  <style>
+    .risk-high { color:var(--iga-danger); }
+    .risk-medium { color:var(--iga-warning); }
+    .risk-low { color:var(--iga-success); }
+    .progress-mini { height:6px; border-radius:999px; }
+    .student-avatar { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--iga-primary),var(--iga-primary-dark)); color:#fff; display:grid; place-items:center; font-size:.75rem; font-weight:700; }
+  </style>
+</head>
+<body class="dashboard-body">
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <aside id="igaSidebar" class="iga-sidebar" aria-label="Instructor navigation">
+    <a href="dashboard.html" class="sidebar-brand">
+      <span class="iga-logo">IGA</span>
+      <span class="brand-text">Instructor</span>
+    </a>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Teaching</div>
+      <a href="dashboard.html" class="nav-link"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+      <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+      <a href="live.html" class="nav-link"><i class="fas fa-video"></i><span>Live Classroom</span></a>
+      <a href="assignments.html" class="nav-link"><i class="fas fa-file-pen"></i><span>Assignments</span></a>
+      <a href="quizzes.html" class="nav-link"><i class="fas fa-circle-question"></i><span>Quizzes</span></a>
+      <div class="nav-section">Insights</div>
+      <a href="ai-tools.html" class="nav-link"><i class="fas fa-wand-magic-sparkles"></i><span>AI Tools</span></a>
+      <a href="analytics.html" class="nav-link active" aria-current="page"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
+      <div class="nav-section">Portal</div>
+      <a href="../../index.html" class="nav-link"><i class="fas fa-globe"></i><span>Public Site</span></a>
+      <a href="../student/dashboard.html" class="nav-link"><i class="fas fa-user-graduate"></i><span>Student Demo</span></a>
+    </nav>
+    <div class="p-3 border-top border-secondary-subtle">
+      <div class="d-flex align-items-center gap-2">
+        <div class="iga-logo" style="width:36px;height:36px;font-size:.75rem">SM</div>
+        <div class="small brand-text">
+          <div class="fw-bold">Dr. Sarah Mwangi</div>
+          <div class="text-muted">Senior Instructor</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="iga-main">
+    <header class="iga-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button id="sidebarToggle" class="btn btn-iga-ghost" type="button" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <div>
+          <h1 class="h5 mb-0 fw-bold">Student Analytics</h1>
+          <nav class="breadcrumb-dash mb-0" aria-label="Breadcrumb"><a href="dashboard.html">Dashboard</a> / Analytics</nav>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        <select class="form-select form-select-sm" style="width:auto" aria-label="Select course">
+          <option>All Courses</option>
+          <option selected>Machine Learning Fundamentals</option>
+          <option>Full-Stack Web Development</option>
+        </select>
+        <button class="btn btn-iga-outline btn-sm" data-ai-generate="Analytics Report"><i class="fas fa-robot me-1"></i> AI Report</button>
+      </div>
+    </header>
+
+    <main id="main" class="iga-content">
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card iga-card-static h-100">
+            <div class="d-flex justify-content-between">
+              <div>
+                <div class="stat-value">78%</div>
+                <div class="stat-label">Avg. Course Progress</div>
+                <small class="text-success"><i class="fas fa-arrow-up"></i> +5% vs last month</small>
+              </div>
+              <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card iga-card-static h-100">
+            <div class="d-flex justify-content-between">
+              <div>
+                <div class="stat-value">91%</div>
+                <div class="stat-label">Attendance Rate</div>
+                <small class="text-success">Live + async combined</small>
+              </div>
+              <div class="stat-icon gold"><i class="fas fa-user-check"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card iga-card-static h-100">
+            <div class="d-flex justify-content-between">
+              <div>
+                <div class="stat-value">82%</div>
+                <div class="stat-label">Avg. Grade</div>
+                <small class="text-muted">Across all assessments</small>
+              </div>
+              <div class="stat-icon"><i class="fas fa-star"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat-card iga-card-static h-100">
+            <div class="d-flex justify-content-between">
+              <div>
+                <div class="stat-value">12</div>
+                <div class="stat-label">At-Risk Students</div>
+                <small class="text-danger"><i class="fas fa-exclamation-triangle"></i> Needs attention</small>
+              </div>
+              <div class="stat-icon gold"><i class="fas fa-triangle-exclamation"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="aiOutput" class="ai-panel mb-4 d-none"></div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="iga-card iga-card-static h-100">
+            <h3 class="h6 fw-bold mb-3">Student Progress Distribution</h3>
+            <div style="height:240px"><canvas id="chartProgress" aria-label="Progress distribution"></canvas></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="iga-card iga-card-static h-100">
+            <h3 class="h6 fw-bold mb-3">Grade Performance by Week</h3>
+            <div style="height:240px"><canvas id="chartGrades" aria-label="Grade performance chart"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-lg-5">
+          <div class="iga-card iga-card-static h-100">
+            <h3 class="h6 fw-bold mb-3">Attendance Breakdown</h3>
+            <div style="height:220px"><canvas id="chartAttendance" aria-label="Attendance chart"></canvas></div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="iga-card iga-card-static h-100">
+            <h3 class="h6 fw-bold mb-3">Performance Categories</h3>
+            <div style="height:220px"><canvas id="chartPerformance" aria-label="Performance categories"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="iga-card iga-card-static">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <h2 class="h6 fw-bold mb-0"><i class="fas fa-triangle-exclamation text-danger me-2"></i>Risk Prediction</h2>
+          <div class="d-flex gap-2">
+            <select class="form-select form-select-sm" style="width:auto" aria-label="Risk filter">
+              <option>All risk levels</option>
+              <option>High risk</option>
+              <option>Medium risk</option>
+              <option>Low risk</option>
+            </select>
+            <button class="btn btn-iga-outline btn-sm" data-ai-generate="Struggling Student Recommendations"><i class="fas fa-robot me-1"></i> AI Recommendations</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-iga datatable align-middle w-100" id="riskTable">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Progress</th>
+                <th>Attendance</th>
+                <th>Avg. Grade</th>
+                <th>Last Active</th>
+                <th>Risk Score</th>
+                <th>Risk Level</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="student-avatar">ER</div>
+                    <div><div class="fw-semibold">Elena R.</div><small class="text-muted">elenar@email.com</small></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="progress progress-mini flex-grow-1"><div class="progress-bar bg-danger" style="width:32%"></div></div>
+                    <small>32%</small>
+                  </div>
+                </td>
+                <td>58%</td>
+                <td>54%</td>
+                <td>8 days ago</td>
+                <td><span class="fw-bold risk-high">87</span></td>
+                <td><span class="badge bg-danger">High</span></td>
+                <td><button class="btn btn-iga-outline btn-sm">Contact</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="student-avatar">DM</div>
+                    <div><div class="fw-semibold">David M.</div><small class="text-muted">davidm@email.com</small></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="progress progress-mini flex-grow-1"><div class="progress-bar bg-warning" style="width:48%"></div></div>
+                    <small>48%</small>
+                  </div>
+                </td>
+                <td>72%</td>
+                <td>61%</td>
+                <td>3 days ago</td>
+                <td><span class="fw-bold risk-medium">65</span></td>
+                <td><span class="badge bg-warning text-dark">Medium</span></td>
+                <td><button class="btn btn-iga-outline btn-sm">Contact</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="student-avatar">AK</div>
+                    <div><div class="fw-semibold">Amina K.</div><small class="text-muted">aminak@email.com</small></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="progress progress-mini flex-grow-1"><div class="progress-bar bg-success" style="width:92%"></div></div>
+                    <small>92%</small>
+                  </div>
+                </td>
+                <td>98%</td>
+                <td>94%</td>
+                <td>Today</td>
+                <td><span class="fw-bold risk-low">12</span></td>
+                <td><span class="badge bg-success">Low</span></td>
+                <td><button class="btn btn-iga-outline btn-sm">View</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="student-avatar">JO</div>
+                    <div><div class="fw-semibold">James O.</div><small class="text-muted">jameso@email.com</small></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="progress progress-mini flex-grow-1"><div class="progress-bar bg-success" style="width:85%"></div></div>
+                    <small>85%</small>
+                  </div>
+                </td>
+                <td>95%</td>
+                <td>88%</td>
+                <td>Yesterday</td>
+                <td><span class="fw-bold risk-low">18</span></td>
+                <td><span class="badge bg-success">Low</span></td>
+                <td><button class="btn btn-iga-outline btn-sm">View</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="student-avatar">PS</div>
+                    <div><div class="fw-semibold">Priya S.</div><small class="text-muted">priyas@email.com</small></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="progress progress-mini flex-grow-1"><div class="progress-bar bg-warning" style="width:55%"></div></div>
+                    <small>55%</small>
+                  </div>
+                </td>
+                <td>80%</td>
+                <td>68%</td>
+                <td>2 days ago</td>
+                <td><span class="fw-bold risk-medium">52</span></td>
+                <td><span class="badge bg-warning text-dark">Medium</span></td>
+                <td><button class="btn btn-iga-outline btn-sm">Contact</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="student-avatar">KA</div>
+                    <div><div class="fw-semibold">Kwame A.</div><small class="text-muted">kwamea@email.com</small></div>
+                  </div>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="progress progress-mini flex-grow-1"><div class="progress-bar bg-danger" style="width:28%"></div></div>
+                    <small>28%</small>
+                  </div>
+                </td>
+                <td>45%</td>
+                <td>49%</td>
+                <td>12 days ago</td>
+                <td><span class="fw-bold risk-high">91</span></td>
+                <td><span class="badge bg-danger">High</span></td>
+                <td><button class="btn btn-iga-outline btn-sm">Contact</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/charts.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof IGACharts === "undefined") return;
+      const c = IGACharts.colors;
+
+      const progress = document.getElementById("chartProgress");
+      if (progress) {
+        IGACharts.bar(progress, ["0-25%", "26-50%", "51-75%", "76-100%"], [{
+          label: "Students",
+          data: [8, 18, 42, 68],
+          backgroundColor: [c.green, c.gold, "#0dcaf0", c.lightGreen],
+          borderRadius: 8,
+        }], { plugins: { legend: { display: false } } });
+      }
+
+      const grades = document.getElementById("chartGrades");
+      if (grades) {
+        IGACharts.line(grades, ["W1", "W2", "W3", "W4", "W5", "W6"], [{
+          label: "Class Average %",
+          data: [72, 75, 78, 80, 79, 82],
+          borderColor: c.green,
+          backgroundColor: "rgba(6, 177, 23,0.12)",
+          fill: true,
+          tension: 0.35,
+        }]);
+      }
+
+      const attendance = document.getElementById("chartAttendance");
+      if (attendance) {
+        IGACharts.doughnut(attendance, ["Present", "Late", "Absent"], [82, 9, 9], [c.green, c.gold, "#dc3545"]);
+      }
+
+      const performance = document.getElementById("chartPerformance");
+      if (performance) {
+        IGACharts.bar(performance, ["Excellent", "Good", "Average", "Below Avg", "At Risk"], [{
+          label: "Students",
+          data: [48, 72, 58, 32, 12],
+          backgroundColor: c.green,
+          borderRadius: 8,
+        }], { plugins: { legend: { display: false } } });
+      }
+
+      document.querySelectorAll("[data-ai-generate]").forEach((btn) => {
+        btn.addEventListener("click", () => document.getElementById("aiOutput")?.classList.remove("d-none"));
+      });
+    });
+  </script>
+</body>
+</html>

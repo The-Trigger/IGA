@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="IGA affiliate dashboard — track referrals, earnings, and share your unique links." />
+  <title>Affiliate Program | IGA — Ikigugu Group Academy</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+  <style>
+    .affiliate-link-box {
+      font-family: ui-monospace, monospace;
+      font-size: 0.85rem;
+      background: var(--iga-bg-soft);
+      border: 1px dashed var(--iga-border);
+      border-radius: var(--iga-radius-sm);
+      padding: 0.75rem 1rem;
+      word-break: break-all;
+    }
+    .earnings-chart {
+      height: 180px;
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      padding-top: 1rem;
+    }
+    .earnings-chart .bar {
+      flex: 1;
+      background: linear-gradient(180deg, var(--iga-primary), var(--iga-primary-dark));
+      border-radius: 6px 6px 0 0;
+      min-height: 12px;
+      transition: height 0.4s ease;
+    }
+    .earnings-chart .bar.highlight { background: linear-gradient(180deg, var(--iga-secondary), var(--iga-secondary-dark)); }
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--iga-secondary-light);
+      color: var(--iga-secondary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <nav class="navbar navbar-expand-lg iga-navbar glass sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="../../index.html">
+        <img src="../../assets/images/logo.svg" alt="" width="40" height="40" class="rounded" />
+        <span>Ikigugu Academy</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="../../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="../courses.html">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="../pricing.html">Pricing</a></li>
+          <li class="nav-item d-none d-lg-block">
+            <button class="search-trigger" type="button" data-cmdk-open aria-label="Open search (Ctrl+K)">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <span class="label">Search…</span>
+              <span class="cmdk-kbd">Ctrl K</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <a href="cart.html" class="btn btn-iga-ghost position-relative" aria-label="Shopping cart">
+              <i class="fas fa-cart-shopping"></i>
+            </a>
+          </li>
+          <li class="nav-item"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li>
+          <li class="nav-item"><a class="btn btn-iga-outline btn-sm" href="../auth/login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-3">
+          <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Affiliates</li>
+        </ol>
+      </nav>
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+          <h1 class="display-brand mb-2">Affiliate dashboard</h1>
+          <p class="mb-2 opacity-90">Earn 20% commission on every referred sale. Payouts monthly via PayPal or bank transfer.</p>
+          <span class="tier-badge"><i class="fas fa-star" aria-hidden="true"></i> Gold Partner · 22% commission</span>
+        </div>
+        <button type="button" class="btn btn-iga" id="requestPayout"><i class="fas fa-money-bill-transfer me-2"></i>Request payout ($142.80)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="section pt-0">
+    <div class="container">
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3" data-aos="fade-up">
+          <div class="stat-card">
+            <p class="stat-label">Clicks (30d)</p>
+            <p class="stat-value">1,284</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="50">
+          <div class="stat-card">
+            <p class="stat-label">Conversions</p>
+            <p class="stat-value text-iga">47</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="stat-card">
+            <p class="stat-label">Earnings (MTD)</p>
+            <p class="stat-value text-gold">$648.20</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="150">
+          <div class="stat-card">
+            <p class="stat-label">Pending payout</p>
+            <p class="stat-value">$142.80</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="iga-card iga-card-static p-4 mb-4" data-aos="fade-up">
+            <h2 class="h5 mb-4"><i class="fas fa-link text-iga me-2" aria-hidden="true"></i>Your referral links</h2>
+            <div class="mb-4">
+              <label class="form-label fw-semibold" for="mainLink">Main referral link</label>
+              <div class="d-flex gap-2 flex-wrap">
+                <div class="affiliate-link-box flex-grow-1" id="mainLink" role="textbox" aria-readonly="true">https://ikigugu.academy/?ref=ALINE2026</div>
+                <button type="button" class="btn btn-iga" data-copy="https://ikigugu.academy/?ref=ALINE2026" aria-label="Copy main referral link"><i class="fas fa-copy"></i></button>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Course-specific links</label>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-0">
+                  <span class="small">Full-Stack Web Development</span>
+                  <button type="button" class="btn btn-sm btn-iga-outline" data-copy="https://ikigugu.academy/c/fullstack?ref=ALINE2026"><i class="fas fa-copy me-1"></i>Copy</button>
+                </li>
+                <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-0">
+                  <span class="small">Premium Annual Plan</span>
+                  <button type="button" class="btn btn-sm btn-iga-outline" data-copy="https://ikigugu.academy/pricing?ref=ALINE2026"><i class="fas fa-copy me-1"></i>Copy</button>
+                </li>
+                <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 px-0">
+                  <span class="small">AI Tutor landing</span>
+                  <button type="button" class="btn btn-sm btn-iga-outline" data-copy="https://ikigugu.academy/ai-tutor?ref=ALINE2026"><i class="fas fa-copy me-1"></i>Copy</button>
+                </li>
+              </ul>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-iga-outline btn-sm"><i class="fab fa-twitter me-1"></i>Share on X</button>
+              <button type="button" class="btn btn-iga-outline btn-sm"><i class="fab fa-linkedin-in me-1"></i>Share on LinkedIn</button>
+              <button type="button" class="btn btn-iga-outline btn-sm"><i class="fas fa-qrcode me-1"></i>QR code</button>
+            </div>
+          </div>
+
+          <div class="iga-card iga-card-static p-4" data-aos="fade-up" data-aos-delay="80">
+            <h2 class="h5 mb-4">Recent referrals</h2>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <caption class="visually-hidden">Recent affiliate referrals</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Product</th>
+                    <th scope="col">Commission</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><time datetime="2026-07-12">Jul 12</time></td>
+                    <td>Premium Annual</td>
+                    <td class="text-iga fw-semibold">$32.78</td>
+                    <td><span class="badge bg-success">Confirmed</span></td>
+                  </tr>
+                  <tr>
+                    <td><time datetime="2026-07-10">Jul 10</time></td>
+                    <td>AI &amp; ML Fundamentals</td>
+                    <td class="text-iga fw-semibold">$17.38</td>
+                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                  </tr>
+                  <tr>
+                    <td><time datetime="2026-07-08">Jul 8</time></td>
+                    <td>Full-Stack Web Dev</td>
+                    <td class="text-iga fw-semibold">$19.58</td>
+                    <td><span class="badge bg-success">Confirmed</span></td>
+                  </tr>
+                  <tr>
+                    <td><time datetime="2026-07-05">Jul 5</time></td>
+                    <td>Premium Monthly</td>
+                    <td class="text-iga fw-semibold">$4.18</td>
+                    <td><span class="badge bg-success">Confirmed</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="iga-card iga-card-static p-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+            <h2 class="h5 mb-3">Earnings (last 6 months)</h2>
+            <div class="earnings-chart" role="img" aria-label="Earnings chart showing growth over 6 months">
+              <div class="bar" style="height:35%" title="Feb: $210"></div>
+              <div class="bar" style="height:42%" title="Mar: $268"></div>
+              <div class="bar" style="height:48%" title="Apr: $312"></div>
+              <div class="bar" style="height:55%" title="May: $380"></div>
+              <div class="bar" style="height:72%" title="Jun: $520"></div>
+              <div class="bar highlight" style="height:88%" title="Jul: $648"></div>
+            </div>
+            <div class="d-flex justify-content-between small text-muted mt-2">
+              <span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span class="fw-bold text-iga">Jul</span>
+            </div>
+          </div>
+
+          <div class="iga-card iga-card-static p-4" data-aos="fade-up" data-aos-delay="160">
+            <h2 class="h5 mb-3"><i class="fas fa-chart-pie text-iga me-2" aria-hidden="true"></i>Performance</h2>
+            <ul class="list-unstyled mb-0">
+              <li class="d-flex justify-content-between py-2 border-bottom"><span class="text-muted">Conversion rate</span><strong>3.7%</strong></li>
+              <li class="d-flex justify-content-between py-2 border-bottom"><span class="text-muted">Avg. order value</span><strong>$86.40</strong></li>
+              <li class="d-flex justify-content-between py-2 border-bottom"><span class="text-muted">Lifetime earnings</span><strong class="text-iga">$4,218.50</strong></li>
+              <li class="d-flex justify-content-between py-2"><span class="text-muted">Next tier at</span><strong>50 conversions</strong></li>
+            </ul>
+            <div class="progress mt-3" style="height:8px" role="progressbar" aria-valuenow="47" aria-valuemin="0" aria-valuemax="50" aria-label="Progress to next tier">
+              <div class="progress-bar bg-iga" style="width:94%"></div>
+            </div>
+            <p class="small text-muted mt-2 mb-0">3 more conversions to Platinum (25% commission)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="iga-footer">
+    <div class="container">
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>&copy; 2026 Ikigugu Group Academy</span>
+        <span><a href="../contact.html">Affiliate support</a> · <a href="#">Program terms</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script>
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(btn.dataset.copy).then(() => window.IGA?.toast?.("Link copied!"));
+      });
+    });
+    document.getElementById("requestPayout")?.addEventListener("click", () => {
+      Swal.fire({ title: "Payout requested", text: "$142.80 will be sent within 3–5 business days (demo).", icon: "success", confirmButtonColor: "#198754" });
+    });
+  </script>
+</body>
+</html>

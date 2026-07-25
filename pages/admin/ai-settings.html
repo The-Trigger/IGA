@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Settings | IGA Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+</head>
+<body class="dashboard-body">
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <aside class="iga-sidebar" id="igaSidebar" aria-label="Admin navigation">
+    <a href="dashboard.html" class="sidebar-brand"><span class="iga-logo">IGA</span><span class="brand-text">Admin Portal</span></a>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Overview</div>
+      <a href="dashboard.html" class="nav-link"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+      <div class="nav-section">Manage</div>
+      <a href="users.html" class="nav-link"><i class="fas fa-users"></i><span>Users</span></a>
+      <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+      <a href="categories.html" class="nav-link"><i class="fas fa-folder-tree"></i><span>Categories</span></a>
+      <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+      <a href="moderation.html" class="nav-link"><i class="fas fa-shield-halved"></i><span>Moderation</span></a>
+      <div class="nav-section">Finance</div>
+      <a href="payments.html" class="nav-link"><i class="fas fa-credit-card"></i><span>Payments</span></a>
+      <a href="reports.html" class="nav-link"><i class="fas fa-chart-pie"></i><span>Reports</span></a>
+      <div class="nav-section">System</div>
+      <a href="notifications.html" class="nav-link"><i class="fas fa-bell"></i><span>Notifications</span></a>
+      <a href="audit-logs.html" class="nav-link"><i class="fas fa-list-check"></i><span>Audit Logs</span></a>
+      <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+      <div class="nav-section">AI</div>
+      <a href="ai-settings.html" class="nav-link active"><i class="fas fa-robot"></i><span>AI Settings</span></a>
+    </nav>
+    <div class="p-3 border-top border-secondary-subtle">
+      <a href="../auth/login.html" class="nav-link text-danger"><i class="fas fa-right-from-bracket"></i><span>Logout</span></a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="iga-main">
+    <header class="iga-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-iga-ghost" type="button" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <nav class="breadcrumb-dash mb-0"><span class="text-muted">Admin</span> / <strong>AI Settings</strong></nav>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        <div class="dropdown">
+          <button class="btn btn-iga-ghost dropdown-toggle" type="button" data-bs-toggle="dropdown"><i class="fas fa-user-shield me-1"></i> Admin</button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item text-danger" href="../auth/login.html">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="iga-content" id="main">
+      <div class="mb-4">
+        <h4 class="mb-1">AI Configuration</h4>
+        <p class="text-muted mb-0">Manage AI providers, features, usage limits, and model selection.</p>
+      </div>
+
+      <form id="aiSettingsForm" novalidate>
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="iga-card iga-card-static mb-4">
+              <h5 class="mb-3"><i class="fas fa-key text-success me-2"></i>Provider API Keys</h5>
+              <p class="text-muted small">Keys are placeholders — never commit real secrets to version control.</p>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="openaiKey" class="form-label">OpenAI API Key</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-brain"></i></span>
+                    <input type="password" class="form-control" id="openaiKey" placeholder="sk-…" autocomplete="off" />
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label for="anthropicKey" class="form-label">Anthropic API Key</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-comment-dots"></i></span>
+                    <input type="password" class="form-control" id="anthropicKey" placeholder="sk-ant-…" autocomplete="off" />
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label for="googleKey" class="form-label">Google AI (Gemini) API Key</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-gem"></i></span>
+                    <input type="password" class="form-control" id="googleKey" placeholder="AIza…" autocomplete="off" />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label for="defaultProvider" class="form-label">Default provider</label>
+                  <select class="form-select" id="defaultProvider">
+                    <option selected>OpenAI</option>
+                    <option>Anthropic</option>
+                    <option>Google</option>
+                  </select>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                  <button type="button" class="btn btn-iga-outline btn-sm" id="testAiConnection"><i class="fas fa-plug me-1"></i>Test connection</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="iga-card iga-card-static mb-4">
+              <h5 class="mb-3"><i class="fas fa-microchip text-success me-2"></i>Model Selection</h5>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="tutorModel" class="form-label">AI Tutor model</label>
+                  <select class="form-select" id="tutorModel">
+                    <option>gpt-4o</option>
+                    <option selected>gpt-4o-mini</option>
+                    <option>claude-3-5-sonnet</option>
+                    <option>gemini-1.5-pro</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="contentModel" class="form-label">Content generation model</label>
+                  <select class="form-select" id="contentModel">
+                    <option selected>gpt-4o</option>
+                    <option>gpt-4o-mini</option>
+                    <option>claude-3-5-sonnet</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="embeddingModel" class="form-label">Embedding model</label>
+                  <select class="form-select" id="embeddingModel">
+                    <option selected>text-embedding-3-small</option>
+                    <option>text-embedding-3-large</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="maxTokens" class="form-label">Max tokens per request</label>
+                  <input type="number" class="form-control" id="maxTokens" value="4096" min="256" max="128000" />
+                </div>
+              </div>
+            </div>
+
+            <div class="iga-card iga-card-static mb-4">
+              <h5 class="mb-3"><i class="fas fa-toggle-on text-success me-2"></i>Feature Toggles</h5>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="featTutor" checked />
+                    <label class="form-check-label" for="featTutor">AI Tutor chat</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="featSummary" checked />
+                    <label class="form-check-label" for="featSummary">Lesson summaries</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="featQuiz" checked />
+                    <label class="form-check-label" for="featQuiz">Quiz generator</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="featTranslate" checked />
+                    <label class="form-check-label" for="featTranslate">Auto-translation</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="featFlashcards" checked />
+                    <label class="form-check-label" for="featFlashcards">Flashcard generator</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="featCareer" />
+                    <label class="form-check-label" for="featCareer">Career advisor</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="featVoice" />
+                    <label class="form-check-label" for="featVoice">Voice input/output</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="featProctor" checked />
+                    <label class="form-check-label" for="featProctor">AI proctoring assist</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="iga-card iga-card-static">
+              <h5 class="mb-3"><i class="fas fa-gauge-high text-success me-2"></i>Usage Limits</h5>
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label for="limitStudent" class="form-label">Student daily limit</label>
+                  <input type="number" class="form-control" id="limitStudent" value="50" />
+                  <small class="text-muted">Requests per day</small>
+                </div>
+                <div class="col-md-4">
+                  <label for="limitInstructor" class="form-label">Instructor daily limit</label>
+                  <input type="number" class="form-control" id="limitInstructor" value="200" />
+                </div>
+                <div class="col-md-4">
+                  <label for="limitPlatform" class="form-label">Platform monthly cap</label>
+                  <input type="number" class="form-control" id="limitPlatform" value="500000" />
+                  <small class="text-muted">Total requests</small>
+                </div>
+                <div class="col-12">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="limitEnforce" checked />
+                    <label class="form-check-label" for="limitEnforce">Enforce limits (block when exceeded)</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="iga-card iga-card-static mb-4">
+              <h5 class="mb-3">Usage This Month</h5>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between small mb-1"><span>Platform cap</span><span>157k / 500k</span></div>
+                <div class="progress" style="height:8px">
+                  <div class="progress-bar bg-success" style="width:31%"></div>
+                </div>
+              </div>
+              <ul class="list-unstyled small mb-0">
+                <li class="d-flex justify-content-between py-1"><span>AI Tutor</span><strong>42k</strong></li>
+                <li class="d-flex justify-content-between py-1"><span>Quiz Gen</span><strong>35k</strong></li>
+                <li class="d-flex justify-content-between py-1"><span>Summaries</span><strong>28k</strong></li>
+                <li class="d-flex justify-content-between py-1"><span>Other</span><strong>52k</strong></li>
+              </ul>
+            </div>
+            <div class="iga-card iga-card-static sticky-top" style="top:calc(var(--iga-topbar-height) + 1rem)">
+              <button type="submit" class="btn btn-iga w-100 mb-2"><i class="fas fa-save me-1"></i> Save AI Settings</button>
+              <a href="reports.html" class="btn btn-iga-outline w-100"><i class="fas fa-chart-bar me-1"></i> View AI Report</a>
+            </div>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+  <script>
+    document.getElementById("aiSettingsForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      IGA.toast("AI settings saved (demo)", "success");
+    });
+    document.getElementById("testAiConnection")?.addEventListener("click", () => {
+      IGA.showLoading();
+      setTimeout(() => { IGA.hideLoading(); IGA.toast("AI provider connected (demo)", "success"); }, 1100);
+    });
+  </script>
+</body>
+</html>

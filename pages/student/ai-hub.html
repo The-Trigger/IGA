@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Hub — IGA Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+  <style>
+    #aiOutput { min-height: 160px; }
+    #aiOutput:empty::before { content: "Select a tool below to generate content. AI output will appear here."; color: var(--iga-text-muted); font-style: italic; }
+    .tool-tile button { all: unset; display: block; width: 100%; cursor: pointer; }
+  </style>
+</head>
+<body class="dashboard-body">
+  <a class="visually-hidden-focusable" href="#mainContent">Skip to content</a>
+
+  <aside id="igaSidebar" class="iga-sidebar">
+    <a href="dashboard.html" class="sidebar-brand">
+      <span class="iga-logo">IGA</span>
+      <span class="brand-text">Student Portal</span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Student navigation">
+      <div class="nav-section">Learn</div>
+      <a href="dashboard.html" class="nav-link"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+      <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+      <a href="player.html" class="nav-link"><i class="fas fa-circle-play"></i><span>Course Player</span></a>
+      <a href="roadmap.html" class="nav-link"><i class="fas fa-route"></i><span>Roadmap</span></a>
+      <a href="library.html" class="nav-link"><i class="fas fa-book"></i><span>Library</span></a>
+      <a href="favorites.html" class="nav-link"><i class="fas fa-heart"></i><span>Favorites</span></a>
+      <a href="bookmarks.html" class="nav-link"><i class="fas fa-bookmark"></i><span>Bookmarks</span></a>
+      <a href="downloads.html" class="nav-link"><i class="fas fa-download"></i><span>Downloads</span></a>
+      <div class="nav-section">Assess</div>
+      <a href="assignments.html" class="nav-link"><i class="fas fa-file-lines"></i><span>Assignments</span></a>
+      <a href="quizzes.html" class="nav-link"><i class="fas fa-clipboard-question"></i><span>Quizzes</span></a>
+      <a href="past-exams.html" class="nav-link"><i class="fas fa-scroll"></i><span>Past Exams</span></a>
+      <a href="plagiarism.html" class="nav-link"><i class="fas fa-magnifying-glass-chart"></i><span>Plagiarism</span></a>
+      <a href="proctoring.html" class="nav-link"><i class="fas fa-shield-halved"></i><span>Proctoring</span></a>
+      <div class="nav-section">AI Tools</div>
+      <a href="ai-hub.html" class="nav-link active"><i class="fas fa-wand-magic-sparkles"></i><span>AI Hub</span></a>
+      <a href="ai-tutor.html" class="nav-link"><i class="fas fa-robot"></i><span>AI Tutor</span></a>
+      <a href="analytics.html" class="nav-link"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
+      <div class="nav-section">Engage</div>
+      <a href="gamification.html" class="nav-link"><i class="fas fa-trophy"></i><span>Gamification</span></a>
+      <div class="nav-section">Community</div>
+      <a href="forums.html" class="nav-link"><i class="fas fa-comments"></i><span>Forums</span></a>
+      <a href="messaging.html" class="nav-link"><i class="fas fa-envelope"></i><span>Messages</span></a>
+      <div class="nav-section">Career</div>
+      <a href="career.html" class="nav-link"><i class="fas fa-briefcase"></i><span>Career Center</span></a>
+      <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+      <div class="nav-section">Account</div>
+      <a href="profile.html" class="nav-link"><i class="fas fa-user-gear"></i><span>Profile</span></a>
+    </nav>
+    <div class="p-3 border-top">
+      <a href="../../index.html" class="nav-link"><i class="fas fa-arrow-left"></i><span>Back to site</span></a>
+    </div>
+  </aside>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="iga-main">
+    <header id="igaTopbar" class="iga-topbar">
+      <div class="d-flex align-items-center gap-2">
+        <button id="sidebarToggle" class="btn btn-iga-ghost" type="button" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <form class="d-none d-md-flex align-items-center gap-2 ms-2" data-iga-search="courses.html" role="search">
+          <div class="input-group input-group-sm" style="min-width: 240px;">
+            <span class="input-group-text bg-transparent border-end-0"><i class="fas fa-search text-muted"></i></span>
+            <input type="search" class="form-control border-start-0" placeholder="Search AI tools…" aria-label="Search" />
+          </div>
+        </form>
+      </div>
+      <div class="d-flex align-items-center gap-2 gap-md-3">
+        <button class="btn btn-iga-ghost theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+        <div class="dropdown">
+          <button class="btn btn-iga-ghost d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="rounded-circle bg-success text-white d-grid place-items-center" style="width:36px;height:36px;font-weight:700;">AM</span>
+            <span class="d-none d-lg-inline small fw-semibold">Aline M.</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+            <li><a class="dropdown-item" href="../../pages/auth/login.html"><i class="fas fa-right-from-bracket me-2"></i>Sign out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent" class="iga-content">
+      <nav class="breadcrumb-dash" aria-label="Breadcrumb">
+        <a href="dashboard.html">Student</a> / <span>AI Hub</span>
+      </nav>
+
+      <div class="welcome-card mb-4" data-aos="fade-up">
+        <div class="row align-items-center position-relative" style="z-index:1;">
+          <div class="col-lg-8">
+            <span class="ai-badge mb-2"><i class="fas fa-sparkles"></i> Premium AI Suite</span>
+            <h2 class="mb-2">Advanced AI Learning Tools</h2>
+            <p class="mb-0 opacity-90">19 intelligent assistants to accelerate your studies — from code debugging to exam readiness.</p>
+          </div>
+          <div class="col-lg-4 mt-3 mt-lg-0 text-lg-end">
+            <span class="xp-chip"><i class="fas fa-bolt text-warning"></i> 847 AI credits left</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="iga-card iga-card-static mb-4" data-aos="fade-up">
+        <h5 class="mb-3"><i class="fas fa-file-export text-success me-2"></i>AI Output</h5>
+        <div id="aiOutput" class="ai-panel" role="region" aria-live="polite"></div>
+      </div>
+
+      <h5 class="mb-3 text-muted text-uppercase small" style="letter-spacing:.06em" data-aos="fade-up">Mentoring &amp; Study</h5>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <a href="ai-tutor.html" class="tool-tile"><i class="fas fa-user-graduate"></i><h6>AI Mentor</h6><p class="small text-muted mb-0">Personal guidance</p></a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <div class="tool-tile"><button type="button" data-ai-generate="Study Companion"><i class="fas fa-book-reader"></i><h6>Study Companion</h6><p class="small text-muted mb-0">Guided study sessions</p></button></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <div class="tool-tile"><button type="button" data-ai-generate="Homework Assistant"><i class="fas fa-pencil"></i><h6>Homework Assistant</h6><p class="small text-muted mb-0">Step-by-step help</p></button></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <div class="tool-tile"><button type="button" data-ai-generate="Research Assistant"><i class="fas fa-magnifying-glass"></i><h6>Research Assistant</h6><p class="small text-muted mb-0">Source discovery</p></button></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <a href="ai-citation.html" class="tool-tile"><i class="fas fa-quote-right"></i><h6>Citation Generator</h6><p class="small text-muted mb-0">APA / MLA / IEEE / Chicago</p></a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <div class="tool-tile"><button type="button" data-bs-toggle="modal" data-bs-target="#mindMapModal"><i class="fas fa-sitemap"></i><h6>Mind Map Generator</h6><p class="small text-muted mb-0">Visual concept maps</p></button></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <div class="tool-tile"><button type="button" data-ai-generate="Diagram"><i class="fas fa-diagram-project"></i><h6>Diagram Generator</h6><p class="small text-muted mb-0">Flowcharts &amp; UML</p></button></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <a href="library.html" class="tool-tile"><i class="fas fa-glasses"></i><h6>Reading Assistant</h6><p class="small text-muted mb-0">Summarize &amp; explain</p></a>
+        </div>
+      </div>
+
+      <h5 class="mb-3 text-muted text-uppercase small" style="letter-spacing:.06em" data-aos="fade-up">Code Tools</h5>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <a href="ai-code.html#debugger" class="tool-tile"><i class="fas fa-bug"></i><h6>Code Debugger</h6><p class="small text-muted mb-0">Find &amp; fix bugs</p></a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <a href="ai-code.html#explainer" class="tool-tile"><i class="fas fa-code"></i><h6>Code Explainer</h6><p class="small text-muted mb-0">Line-by-line breakdown</p></a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <a href="ai-code.html#generator" class="tool-tile"><i class="fas fa-wand-magic-sparkles"></i><h6>Code Generator</h6><p class="small text-muted mb-0">Scaffold solutions</p></a>
+        </div>
+      </div>
+
+      <h5 class="mb-3 text-muted text-uppercase small" style="letter-spacing:.06em" data-aos="fade-up">Writing &amp; Language</h5>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <a href="ai-writing.html#essay" class="tool-tile"><i class="fas fa-file-pen"></i><h6>Essay Reviewer</h6><p class="small text-muted mb-0">Structure &amp; clarity</p></a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <a href="ai-writing.html#grammar" class="tool-tile"><i class="fas fa-spell-check"></i><h6>Grammar Checker</h6><p class="small text-muted mb-0">Fix errors instantly</p></a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <a href="ai-writing.html#style" class="tool-tile"><i class="fas fa-feather"></i><h6>Writing Style</h6><p class="small text-muted mb-0">Tone &amp; voice polish</p></a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <a href="ai-language.html#pronunciation" class="tool-tile"><i class="fas fa-volume-high"></i><h6>Pronunciation Coach</h6><p class="small text-muted mb-0">Phonetic feedback</p></a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <a href="ai-language.html#speaking" class="tool-tile"><i class="fas fa-microphone"></i><h6>Speaking Practice</h6><p class="small text-muted mb-0">Conversation drills</p></a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up">
+          <a href="ai-language.html#vocabulary" class="tool-tile"><i class="fas fa-book"></i><h6>Vocabulary Builder</h6><p class="small text-muted mb-0">Flashcards &amp; quizzes</p></a>
+        </div>
+      </div>
+
+      <h5 class="mb-3 text-muted text-uppercase small" style="letter-spacing:.06em" data-aos="fade-up">Exam Intelligence</h5>
+      <div class="row g-3" data-aos="fade-up">
+        <div class="col-6 col-md-4 col-lg-3">
+          <a href="ai-exam-readiness.html#score" class="tool-tile"><i class="fas fa-gauge-high"></i><h6>Exam Readiness Score</h6><p class="small text-muted mb-0">Predicted performance</p></a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <a href="ai-exam-readiness.html#gaps" class="tool-tile"><i class="fas fa-chart-pie"></i><h6>Knowledge Gap Detection</h6><p class="small text-muted mb-0">Weak topic analysis</p></a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal fade" id="mindMapModal" tabindex="-1" aria-labelledby="mindMapModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="mindMapModalLabel"><i class="fas fa-sitemap text-success me-2"></i>Mind Map Generator</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="text" class="form-control mb-3" placeholder="Topic, e.g. React Hooks" value="React State Management" />
+          <button class="btn btn-iga" data-ai-generate="Mind Map" data-bs-dismiss="modal">Generate mind map</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/charts.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+  <script src="../../assets/js/components.js"></script>
+</body>
+</html>

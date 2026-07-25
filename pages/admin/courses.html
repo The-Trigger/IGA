@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Courses | IGA Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" />
+  <link rel="stylesheet" href="../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+</head>
+<body class="dashboard-body">
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <aside class="iga-sidebar" id="igaSidebar" aria-label="Admin navigation">
+    <a href="dashboard.html" class="sidebar-brand"><span class="iga-logo">IGA</span><span class="brand-text">Admin Portal</span></a>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Overview</div>
+      <a href="dashboard.html" class="nav-link"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+      <div class="nav-section">Manage</div>
+      <a href="users.html" class="nav-link"><i class="fas fa-users"></i><span>Users</span></a>
+      <a href="courses.html" class="nav-link active"><i class="fas fa-book-open"></i><span>Courses</span></a>
+      <a href="categories.html" class="nav-link"><i class="fas fa-folder-tree"></i><span>Categories</span></a>
+      <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+      <a href="moderation.html" class="nav-link"><i class="fas fa-shield-halved"></i><span>Moderation</span></a>
+      <div class="nav-section">Finance</div>
+      <a href="payments.html" class="nav-link"><i class="fas fa-credit-card"></i><span>Payments</span></a>
+      <a href="reports.html" class="nav-link"><i class="fas fa-chart-pie"></i><span>Reports</span></a>
+      <div class="nav-section">System</div>
+      <a href="notifications.html" class="nav-link"><i class="fas fa-bell"></i><span>Notifications</span></a>
+      <a href="audit-logs.html" class="nav-link"><i class="fas fa-list-check"></i><span>Audit Logs</span></a>
+      <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+      <div class="nav-section">AI</div>
+      <a href="ai-settings.html" class="nav-link"><i class="fas fa-robot"></i><span>AI Settings</span></a>
+    </nav>
+    <div class="p-3 border-top border-secondary-subtle">
+      <a href="../auth/login.html" class="nav-link text-danger"><i class="fas fa-right-from-bracket"></i><span>Logout</span></a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="iga-main">
+    <header class="iga-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-iga-ghost" type="button" id="sidebarToggle" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+        <nav class="breadcrumb-dash mb-0"><span class="text-muted">Admin</span> / <strong>Courses</strong></nav>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        <div class="dropdown">
+          <button class="btn btn-iga-ghost dropdown-toggle" type="button" data-bs-toggle="dropdown"><i class="fas fa-user-shield me-1"></i> Admin</button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item text-danger" href="../auth/login.html">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="iga-content" id="main">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <h4 class="mb-1">Course Management</h4>
+          <p class="text-muted mb-0">Review, publish, and organize all platform courses.</p>
+        </div>
+        <button class="btn btn-iga" type="button" data-bs-toggle="modal" data-bs-target="#courseModal"><i class="fas fa-plus me-1"></i> New Course</button>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="stat-card">
+            <p class="stat-label">Published</p>
+            <p class="stat-value">142</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <p class="stat-label">Draft</p>
+            <p class="stat-value">20</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <p class="stat-label">Pending Review</p>
+            <p class="stat-value">24</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="iga-card iga-card-static">
+        <div class="table-responsive">
+          <table class="table table-iga datatable w-100" id="coursesTable">
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Category</th>
+                <th>Instructor</th>
+                <th>Students</th>
+                <th>Status</th>
+                <th>Updated</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Full-Stack Web Development</strong></td>
+                <td>Web Dev</td>
+                <td>Dr. Amara Nkosi</td>
+                <td>842</td>
+                <td><span class="badge bg-success">Published</span></td>
+                <td>2026-03-01</td>
+                <td>
+                  <button class="btn btn-sm btn-iga-ghost" data-bs-toggle="modal" data-bs-target="#courseModal"><i class="fas fa-pen"></i></button>
+                  <button class="btn btn-sm btn-iga-ghost text-warning" onclick="IGA.toast('Unpublished (demo)')"><i class="fas fa-eye-slash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Machine Learning Fundamentals</strong></td>
+                <td>AI/ML</td>
+                <td>Prof. Elena Vasquez</td>
+                <td>615</td>
+                <td><span class="badge bg-success">Published</span></td>
+                <td>2026-02-18</td>
+                <td>
+                  <button class="btn btn-sm btn-iga-ghost" data-bs-toggle="modal" data-bs-target="#courseModal"><i class="fas fa-pen"></i></button>
+                  <button class="btn btn-sm btn-iga-ghost text-warning" onclick="IGA.toast('Unpublished (demo)')"><i class="fas fa-eye-slash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Advanced React Patterns</strong></td>
+                <td>Web Dev</td>
+                <td>Jean Mukamana</td>
+                <td>0</td>
+                <td><span class="badge bg-warning text-dark">Pending</span></td>
+                <td>2026-03-10</td>
+                <td>
+                  <button class="btn btn-sm btn-iga-ghost text-success" onclick="IGA.toast('Course published (demo)', 'success')"><i class="fas fa-check"></i></button>
+                  <button class="btn btn-sm btn-iga-ghost" data-bs-toggle="modal" data-bs-target="#courseModal"><i class="fas fa-pen"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Data Visualization with D3</strong></td>
+                <td>Data Sci</td>
+                <td>Dr. Amara Nkosi</td>
+                <td>0</td>
+                <td><span class="badge bg-secondary">Draft</span></td>
+                <td>2026-03-05</td>
+                <td>
+                  <button class="btn btn-sm btn-iga-ghost" data-bs-toggle="modal" data-bs-target="#courseModal"><i class="fas fa-pen"></i></button>
+                  <button class="btn btn-sm btn-iga-ghost text-success" onclick="IGA.toast('Submitted for review (demo)')"><i class="fas fa-paper-plane"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Digital Marketing Essentials</strong></td>
+                <td>Business</td>
+                <td>Samuel Okafor</td>
+                <td>328</td>
+                <td><span class="badge bg-success">Published</span></td>
+                <td>2026-01-12</td>
+                <td>
+                  <button class="btn btn-sm btn-iga-ghost" data-bs-toggle="modal" data-bs-target="#courseModal"><i class="fas fa-pen"></i></button>
+                  <button class="btn btn-sm btn-iga-ghost text-warning" onclick="IGA.toast('Unpublished (demo)')"><i class="fas fa-eye-slash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal fade" id="courseModal" tabindex="-1" aria-labelledby="courseModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="courseModalLabel">Edit Course</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="courseForm" novalidate>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label for="courseTitle" class="form-label">Title</label>
+                <input type="text" class="form-control" id="courseTitle" value="Full-Stack Web Development" required />
+              </div>
+              <div class="col-md-4">
+                <label for="courseCategory" class="form-label">Category</label>
+                <select class="form-select" id="courseCategory" required>
+                  <option selected>Web Dev</option>
+                  <option>Data Sci</option>
+                  <option>AI/ML</option>
+                  <option>Business</option>
+                  <option>Design</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="courseInstructor" class="form-label">Instructor</label>
+                <select class="form-select" id="courseInstructor">
+                  <option selected>Dr. Amara Nkosi</option>
+                  <option>Prof. Elena Vasquez</option>
+                  <option>Jean Mukamana</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="courseStatus" class="form-label">Publish Status</label>
+                <select class="form-select" id="courseStatus">
+                  <option value="published" selected>Published</option>
+                  <option value="pending">Pending Review</option>
+                  <option value="draft">Draft</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="courseDesc" class="form-label">Description</label>
+                <textarea class="form-control" id="courseDesc" rows="3">Build modern web applications from frontend to backend with hands-on projects.</textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-iga">Save Course</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/components.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+  <script>
+    document.getElementById("courseForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      bootstrap.Modal.getInstance(document.getElementById("courseModal"))?.hide();
+      IGA.toast("Course saved (demo)", "success");
+    });
+  </script>
+</body>
+</html>

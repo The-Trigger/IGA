@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Citation Generator — IGA Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
+</head>
+<body class="dashboard-body">
+  <a class="visually-hidden-focusable" href="#mainContent">Skip to content</a>
+
+  <aside id="igaSidebar" class="iga-sidebar">
+    <a href="dashboard.html" class="sidebar-brand">
+      <span class="iga-logo">IGA</span>
+      <span class="brand-text">Student Portal</span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Student navigation">
+      <div class="nav-section">Learn</div>
+      <a href="dashboard.html" class="nav-link"><i class="fas fa-gauge-high"></i><span>Dashboard</span></a>
+      <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+      <a href="player.html" class="nav-link"><i class="fas fa-circle-play"></i><span>Course Player</span></a>
+      <a href="roadmap.html" class="nav-link"><i class="fas fa-route"></i><span>Roadmap</span></a>
+      <a href="library.html" class="nav-link"><i class="fas fa-book"></i><span>Library</span></a>
+      <a href="favorites.html" class="nav-link"><i class="fas fa-heart"></i><span>Favorites</span></a>
+      <a href="bookmarks.html" class="nav-link"><i class="fas fa-bookmark"></i><span>Bookmarks</span></a>
+      <a href="downloads.html" class="nav-link"><i class="fas fa-download"></i><span>Downloads</span></a>
+      <div class="nav-section">Assess</div>
+      <a href="assignments.html" class="nav-link"><i class="fas fa-file-lines"></i><span>Assignments</span></a>
+      <a href="quizzes.html" class="nav-link"><i class="fas fa-clipboard-question"></i><span>Quizzes</span></a>
+      <a href="past-exams.html" class="nav-link"><i class="fas fa-scroll"></i><span>Past Exams</span></a>
+      <a href="plagiarism.html" class="nav-link"><i class="fas fa-magnifying-glass-chart"></i><span>Plagiarism</span></a>
+      <a href="proctoring.html" class="nav-link"><i class="fas fa-shield-halved"></i><span>Proctoring</span></a>
+      <div class="nav-section">AI Tools</div>
+      <a href="ai-hub.html" class="nav-link active"><i class="fas fa-wand-magic-sparkles"></i><span>AI Hub</span></a>
+      <a href="ai-tutor.html" class="nav-link"><i class="fas fa-robot"></i><span>AI Tutor</span></a>
+      <a href="analytics.html" class="nav-link"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
+      <div class="nav-section">Engage</div>
+      <a href="gamification.html" class="nav-link"><i class="fas fa-trophy"></i><span>Gamification</span></a>
+      <div class="nav-section">Community</div>
+      <a href="forums.html" class="nav-link"><i class="fas fa-comments"></i><span>Forums</span></a>
+      <a href="messaging.html" class="nav-link"><i class="fas fa-envelope"></i><span>Messages</span></a>
+      <div class="nav-section">Career</div>
+      <a href="career.html" class="nav-link"><i class="fas fa-briefcase"></i><span>Career Center</span></a>
+      <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+      <div class="nav-section">Account</div>
+      <a href="profile.html" class="nav-link"><i class="fas fa-user-gear"></i><span>Profile</span></a>
+    </nav>
+    <div class="p-3 border-top">
+      <a href="../../index.html" class="nav-link"><i class="fas fa-arrow-left"></i><span>Back to site</span></a>
+    </div>
+  </aside>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="iga-main">
+    <header id="igaTopbar" class="iga-topbar">
+      <div class="d-flex align-items-center gap-2">
+        <button id="sidebarToggle" class="btn btn-iga-ghost" type="button" aria-label="Toggle sidebar"><i class="fas fa-bars"></i></button>
+      </div>
+      <div class="d-flex align-items-center gap-2 gap-md-3">
+        <button class="btn btn-iga-ghost theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+        <div class="dropdown">
+          <button class="btn btn-iga-ghost d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="rounded-circle bg-success text-white d-grid place-items-center" style="width:36px;height:36px;font-weight:700;">AM</span>
+            <span class="d-none d-lg-inline small fw-semibold">Aline M.</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+            <li><a class="dropdown-item" href="../../pages/auth/login.html"><i class="fas fa-right-from-bracket me-2"></i>Sign out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent" class="iga-content">
+      <nav class="breadcrumb-dash" aria-label="Breadcrumb">
+        <a href="dashboard.html">Student</a> / <a href="ai-hub.html">AI Hub</a> / <span>Citation Generator</span>
+      </nav>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4" data-aos="fade-up">
+        <div>
+          <h2 class="h4 mb-1"><i class="fas fa-quote-right text-success me-2"></i>Citation Generator</h2>
+          <p class="text-muted mb-0">Format references in APA, MLA, IEEE, or Chicago style</p>
+        </div>
+        <a href="ai-hub.html" class="btn btn-outline-success btn-sm"><i class="fas fa-arrow-left me-1"></i>Back to AI Hub</a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-5" data-aos="fade-up">
+          <div class="iga-card iga-card-static">
+            <form id="citationForm">
+              <div class="mb-3">
+                <label class="form-label fw-semibold" for="citationStyle">Citation style</label>
+                <select class="form-select" id="citationStyle">
+                  <option value="APA">APA (7th edition)</option>
+                  <option value="MLA">MLA (9th edition)</option>
+                  <option value="IEEE">IEEE</option>
+                  <option value="Chicago">Chicago (17th edition)</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="citeAuthor">Author(s)</label>
+                <input type="text" class="form-control" id="citeAuthor" value="Niyonsenga, J." />
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="citeTitle">Title</label>
+                <input type="text" class="form-control" id="citeTitle" value="Modern Web Application Architecture" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="citeSource">Source / Journal</label>
+                <input type="text" class="form-control" id="citeSource" value="IGA Journal of Computing" />
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label class="form-label" for="citeYear">Year</label>
+                  <input type="text" class="form-control" id="citeYear" value="2025" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label" for="citeDOI">DOI / URL</label>
+                  <input type="text" class="form-control" id="citeDOI" value="https://doi.org/10.iga/2025.042" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-iga w-100" data-ai-generate="Citation"><i class="fas fa-wand-magic-sparkles me-1"></i>Generate citation</button>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-7" data-aos="fade-up" data-aos-delay="50">
+          <div class="iga-card iga-card-static h-100">
+            <h5 class="mb-3">Formatted citation</h5>
+            <div id="aiOutput" class="ai-panel">
+              <p class="mb-2 small text-muted">Select a style and click Generate, or preview demo output:</p>
+              <p class="mb-0 font-monospace small">Niyonsenga, J. (2025). <em>Modern web application architecture</em>. <em>IGA Journal of Computing</em>. https://doi.org/10.iga/2025.042</p>
+            </div>
+            <button class="btn btn-outline-success btn-sm mt-3" type="button" onclick="navigator.clipboard?.writeText(document.getElementById('aiOutput').innerText); IGA.toast('Copied to clipboard','success')"><i class="fas fa-copy me-1"></i>Copy</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/charts.js"></script>
+  <script src="../../assets/js/dashboard.js"></script>
+  <script src="../../assets/js/components.js"></script>
+</body>
+</html>
