@@ -3,6 +3,33 @@ require_once __DIR__ . '/../../includes/bootstrap.php';
 $user = iga_require_login('instructor');
 $igaCurrent = 'live.php';
 $iid = (int) $user['id'];
+$pdo = iga_db();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = (string) ($_POST['action'] ?? '');
+    if ($action === 'schedule') {
+        $title = trim((string) ($_POST['title'] ?? ''));
+        $courseId = (int) ($_POST['course_id'] ?? 0) ?: null;
+        $date = trim((string) ($_POST['date'] ?? ''));
+        $time = trim((string) ($_POST['time'] ?? ''));
+        if ($title === '' || $date === '' || $time === '') {
+            iga_flash('error', 'Title, date, and time are required.');
+            iga_redirect_instructor('pages/instructor/live.php');
+        }
+        if ($courseId && !iga_instructor_owns_course($courseId, $iid)) {
+            iga_flash('error', 'Invalid course.');
+            iga_redirect_instructor('pages/instructor/live.php');
+        }
+        $startsAt = date('Y-m-d H:i:s', strtotime($date . ' ' . $time));
+        $pdo->prepare(
+            'INSERT INTO live_sessions (instructor_id, course_id, title, starts_at, status) VALUES (?, ?, ?, ?, ?)'
+        )->execute([$iid, $courseId, $title, $startsAt, 'scheduled']);
+        iga_flash('success', 'Live class scheduled.');
+        iga_redirect_instructor('pages/instructor/live.php');
+    }
+    iga_flash('error', 'Unknown action.');
+    iga_redirect_instructor('pages/instructor/live.php');
+}
 
 $sessions = iga_fetch_all(
     'SELECT ls.*, c.title AS course_title
@@ -47,8 +74,11 @@ $enrolledSample = iga_fetch_all(
      WHERE e.course_id = ?
      ORDER BY e.enrolled_at DESC
      LIMIT 6',
-    [$liveSession ? [(int) ($liveSession['course_id'] ?? 0)] : [0]]
+    [$liveSession ? (int) ($liveSession['course_id'] ?? 0) : 0]
 );
+
+$flashSuccess = iga_flash('success');
+$flashError = iga_flash('error');
 
 $topbarTitle = 'Live Classroom';
 $pageTitle = 'Live Classroom | IGA Instructor';
@@ -72,6 +102,8 @@ iga_portal_begin('instructor', $user, $pageTitle, $igaCurrent, ['description' =>
   .poll-bar { height:8px; border-radius:999px; background:var(--iga-bg-muted); overflow:hidden; margin-top:.35rem; }
   .poll-bar .fill { height:100%; background:var(--iga-primary); border-radius:999px; }
 </style>
+      <?php if ($flashSuccess): ?><div class="alert alert-success border-0"><?= e($flashSuccess) ?></div><?php endif; ?>
+      <?php if ($flashError): ?><div class="alert alert-danger border-0"><?= e($flashError) ?></div><?php endif; ?>
 
       <ul class="nav nav-tabs player-tabs mb-4" role="tablist">
         <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabMeeting" type="button" role="tab">Meeting Room</button></li>
@@ -109,7 +141,7 @@ iga_portal_begin('instructor', $user, $pageTitle, $igaCurrent, ['description' =>
                 <button class="live-tool-btn" data-bs-toggle="collapse" data-bs-target="#whiteboardPanel" title="Whiteboard" aria-label="Whiteboard"><i class="fas fa-pen-ruler"></i></button>
                 <button class="live-tool-btn" data-bs-toggle="modal" data-bs-target="#pollModal" title="Polls" aria-label="Launch poll"><i class="fas fa-chart-bar"></i></button>
                 <button class="live-tool-btn" id="recordBtn" title="Recording" aria-label="Toggle recording"><i class="fas fa-circle text-danger"></i></button>
-                <button class="live-tool-btn" data-ai-generate="Meeting Summary" title="AI Summary" aria-label="AI meeting summary"><i class="fas fa-wand-magic-sparkles"></i></button>
+                <button class="live-tool-btn" data-ai-tool="discussion-assistant" title="AI Summary" aria-label="AI meeting summary"><i class="fas fa-wand-magic-sparkles"></i></button>
                 <button class="live-tool-btn danger ms-auto" title="End session" aria-label="End session"><i class="fas fa-phone-slash"></i></button>
               </div>
 
@@ -217,7 +249,7 @@ iga_portal_begin('instructor', $user, $pageTitle, $igaCurrent, ['description' =>
                 <h3 class="h6 fw-bold"><?= e($rec['title']) ?></h3>
                 <small class="text-muted"><?= e(date('M j', strtotime((string) $rec['starts_at']))) ?> · <?= (int) $rec['viewers_count'] ?> views</small>
                 <div class="mt-2">
-                  <button class="btn btn-iga-outline btn-sm" data-ai-generate="Recording Summary">AI Summary</button>
+                  <button class="btn btn-iga-outline btn-sm" data-ai-tool="teaching-notes">AI Summary</button>
                 </div>
               </div>
             </div>
@@ -232,36 +264,36 @@ iga_portal_begin('instructor', $user, $pageTitle, $igaCurrent, ['description' =>
   <div class="modal fade" id="scheduleModal" tabindex="-1" aria-labelledby="scheduleLabel" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title h5" id="scheduleLabel">Schedule Live Class</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <form>
+        <form method="post">
+          <input type="hidden" name="action" value="schedule" />
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="scheduleLabel">Schedule Live Class</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
             <div class="mb-3">
               <label class="form-label" for="liveTitle">Session Title</label>
-              <input type="text" class="form-control" id="liveTitle" required placeholder="e.g. Chapter 5 Review" />
+              <input type="text" class="form-control" id="liveTitle" name="title" required placeholder="e.g. Chapter 5 Review" />
             </div>
             <div class="mb-3">
               <label class="form-label" for="liveCourse">Course</label>
-              <select class="form-select" id="liveCourse" required>
+              <select class="form-select" id="liveCourse" name="course_id">
+                <option value="">— Optional —</option>
                 <?php foreach ($instructorCourses as $c): ?>
-                <option><?= e($c['title']) ?></option>
+                <option value="<?= (int) $c['id'] ?>"><?= e($c['title']) ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
             <div class="row g-2 mb-3">
-              <div class="col-6"><label class="form-label" for="liveDate">Date</label><input type="date" class="form-control" id="liveDate" required /></div>
-              <div class="col-6"><label class="form-label" for="liveTime">Time</label><input type="time" class="form-control" id="liveTime" required /></div>
+              <div class="col-6"><label class="form-label" for="liveDate">Date</label><input type="date" class="form-control" id="liveDate" name="date" required /></div>
+              <div class="col-6"><label class="form-label" for="liveTime">Time</label><input type="time" class="form-control" id="liveTime" name="time" required /></div>
             </div>
-            <div class="mb-3"><label class="form-label" for="liveDuration">Duration (minutes)</label><input type="number" class="form-control" id="liveDuration" value="60" min="15" max="180" /></div>
-            <div class="form-check"><input class="form-check-input" type="checkbox" id="liveRecord" checked /><label class="form-check-label" for="liveRecord">Auto-record session</label></div>
-          </form>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-iga" id="scheduleConfirm">Schedule</button>
-        </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-iga">Schedule</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -290,17 +322,10 @@ iga_portal_begin('instructor', $user, $pageTitle, $igaCurrent, ['description' =>
   </div>
 
   <script>
-    document.getElementById("shareBtn")?.addEventListener("click", () => IGA.toast("Screen sharing started (demo)", "info"));
+    document.getElementById("shareBtn")?.addEventListener("click", () => IGA.toast("Screen sharing requires a live video provider", "info"));
     document.getElementById("recordBtn")?.addEventListener("click", function () {
       this.classList.toggle("active");
-      IGA.toast(this.classList.contains("active") ? "Recording started" : "Recording stopped", "info");
-    });
-    document.getElementById("scheduleConfirm")?.addEventListener("click", () => {
-      bootstrap.Modal.getInstance(document.getElementById("scheduleModal"))?.hide();
-      IGA.toast("Live class scheduled!", "success");
-    });
-    document.querySelectorAll("[data-ai-generate]").forEach((btn) => {
-      btn.addEventListener("click", () => document.getElementById("aiOutput")?.classList.remove("d-none"));
+      IGA.toast(this.classList.contains("active") ? "Recording marked on" : "Recording marked off", "info");
     });
   </script>
 <?php iga_portal_end(); ?>

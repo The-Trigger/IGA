@@ -133,5 +133,6 @@ function iga_flash(string $key, ?string $message = null): ?string
 
 require_once IGA_ROOT . '/includes/auth.php';
 require_once IGA_ROOT . '/includes/data.php';
+require_once IGA_ROOT . '/includes/instructor-helpers.php';
 require_once IGA_ROOT . '/includes/ui.php';
 require_once IGA_ROOT . '/includes/public.php';

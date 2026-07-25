@@ -109,7 +109,8 @@ iga_portal_begin('instructor', $user, $pageTitle, $igaCurrent, ['description' =>
           <option value="<?= (int) $c['id'] ?>"<?= $courseFilter === (int) $c['id'] ? ' selected' : '' ?>><?= e($c['title']) ?></option>
           <?php endforeach; ?>
         </select>
-        <button class="btn btn-iga-outline btn-sm" data-ai-generate="Analytics Report"><i class="fas fa-robot me-1"></i> AI Report</button>
+        <button class="btn btn-iga-outline btn-sm" data-ai-tool="student-analytics"><i class="fas fa-robot me-1"></i> AI Report</button>
+        <button class="btn btn-iga-outline btn-sm" data-ai-tool="discussion-assistant"><i class="fas fa-comments me-1"></i> Discussion digest</button>
       </div>
 
       <div class="row g-3 mb-4">
@@ -205,7 +206,7 @@ iga_portal_begin('instructor', $user, $pageTitle, $igaCurrent, ['description' =>
               <option value="medium">Medium risk</option>
               <option value="low">Low risk</option>
             </select>
-            <button class="btn btn-iga-outline btn-sm" data-ai-generate="Struggling Student Recommendations"><i class="fas fa-robot me-1"></i> AI Recommendations</button>
+            <button class="btn btn-iga-outline btn-sm" data-ai-tool="learning-recs"><i class="fas fa-robot me-1"></i> AI Recommendations</button>
           </div>
         </div>
         <div class="table-responsive">
@@ -302,9 +303,6 @@ iga_portal_begin('instructor', $user, $pageTitle, $igaCurrent, ['description' =>
           borderRadius: 8,
         }], { plugins: { legend: { display: false } } });
       }
-      document.querySelectorAll("[data-ai-generate]").forEach((btn) => {
-        btn.addEventListener("click", () => document.getElementById("aiOutput")?.classList.remove("d-none"));
-      });
       const riskFilter = document.getElementById("riskFilter");
       riskFilter?.addEventListener("change", () => {
         const val = riskFilter.value;

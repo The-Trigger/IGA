@@ -93,7 +93,8 @@ iga_portal_begin('instructor', $user, $pageTitle, $igaCurrent, ['description' =>
             </div>
           </div>
           <div class="col-lg-4 text-lg-end">
-            <a href="<?= e(iga_url('pages/instructor/assignments.php')) ?>" class="btn btn-iga-gold me-2">Review Submissions</a>
+            <a href="<?= e(iga_url('pages/instructor/ai-tools.php')) ?>" class="btn btn-iga-gold me-2"><i class="fas fa-wand-magic-sparkles me-1"></i> AI Lecturer Suite</a>
+            <a href="<?= e(iga_url('pages/instructor/assignments.php')) ?>" class="btn btn-outline-light btn-sm me-2">Review Submissions</a>
             <a href="<?= e(iga_url('pages/instructor/course-edit.php')) ?>" class="btn btn-outline-light btn-sm">New Course</a>
           </div>
         </div>

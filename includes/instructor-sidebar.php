@@ -24,7 +24,7 @@ if (!function_exists('iga_nav_active')) {
     <a href="<?= e(iga_url('pages/instructor/assignments.php')) ?>" class="nav-link<?= iga_nav_active('assignments.php', $igaCurrent) ?>"><i class="fas fa-file-pen"></i><span>Assignments</span></a>
     <a href="<?= e(iga_url('pages/instructor/quizzes.php')) ?>" class="nav-link<?= iga_nav_active('quizzes.php', $igaCurrent) ?>"><i class="fas fa-circle-question"></i><span>Quizzes</span></a>
     <div class="nav-section">Insights</div>
-    <a href="<?= e(iga_url('pages/instructor/ai-tools.php')) ?>" class="nav-link<?= iga_nav_active('ai-tools.php', $igaCurrent) ?>"><i class="fas fa-wand-magic-sparkles"></i><span>AI Tools</span></a>
+    <a href="<?= e(iga_url('pages/instructor/ai-tools.php')) ?>" class="nav-link<?= iga_nav_active('ai-tools.php', $igaCurrent) ?>"><i class="fas fa-wand-magic-sparkles"></i><span>AI Lecturer Suite</span></a>
     <a href="<?= e(iga_url('pages/instructor/analytics.php')) ?>" class="nav-link<?= iga_nav_active('analytics.php', $igaCurrent) ?>"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
     <a href="<?= e(iga_url('pages/instructor/revenue.php')) ?>" class="nav-link<?= iga_nav_active('revenue.php', $igaCurrent) ?>"><i class="fas fa-sack-dollar"></i><span>Revenue</span></a>
     <a href="<?= e(iga_url('pages/instructor/reviews.php')) ?>" class="nav-link<?= iga_nav_active('reviews.php', $igaCurrent) ?>"><i class="fas fa-star"></i><span>Reviews</span></a>

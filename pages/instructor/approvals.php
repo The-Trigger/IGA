@@ -3,6 +3,25 @@ require_once __DIR__ . '/../../includes/bootstrap.php';
 $user = iga_require_login('instructor');
 $igaCurrent = 'approvals.php';
 $iid = (int) $user['id'];
+$pdo = iga_db();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = (string) ($_POST['action'] ?? '');
+    if ($action === 'submit_review') {
+        $courseId = (int) ($_POST['course_id'] ?? 0);
+        if (!iga_instructor_owns_course($courseId, $iid)) {
+            iga_flash('error', 'Course not found.');
+            iga_redirect_instructor('pages/instructor/approvals.php');
+        }
+        $pdo->prepare(
+            "UPDATE courses SET status = 'pending' WHERE id = ? AND instructor_id = ? AND status = 'draft'"
+        )->execute([$courseId, $iid]);
+        iga_flash('success', 'Course submitted for review.');
+        iga_redirect_instructor('pages/instructor/approvals.php');
+    }
+    iga_flash('error', 'Unknown action.');
+    iga_redirect_instructor('pages/instructor/approvals.php');
+}
 
 $draftCount = iga_count('SELECT COUNT(*) FROM courses WHERE instructor_id = ? AND status = ?', [$iid, 'draft']);
 $pendingCourses = iga_fetch_all(
@@ -10,9 +29,9 @@ $pendingCourses = iga_fetch_all(
             (SELECT COUNT(*) FROM lessons l WHERE l.course_id = c.id) AS lesson_count
      FROM courses c
      JOIN users u ON u.id = c.instructor_id
-     WHERE c.status = ?
+     WHERE c.instructor_id = ? AND c.status = ?
      ORDER BY c.updated_at DESC',
-    ['pending']
+    [$iid, 'pending']
 );
 $pendingCount = count($pendingCourses);
 
@@ -33,6 +52,9 @@ $publishedCourses = iga_fetch_all(
     [$iid, 'published']
 );
 
+$flashSuccess = iga_flash('success');
+$flashError = iga_flash('error');
+
 $topbarTitle = 'Approvals';
 $pageTitle = 'Course Approvals | IGA Instructor';
 $pageDescription = 'Track draft, pending review, and scheduled publish states.';
@@ -42,6 +64,8 @@ iga_portal_begin('instructor', $user, $pageTitle, $igaCurrent, ['description' =>
         <h1 class="h4 mb-1">Course Approval Workflow</h1>
         <p class="text-muted mb-0">Track draft, pending review, and scheduled publish states.</p>
       </div>
+      <?php if ($flashSuccess): ?><div class="alert alert-success border-0"><?= e($flashSuccess) ?></div><?php endif; ?>
+      <?php if ($flashError): ?><div class="alert alert-danger border-0"><?= e($flashError) ?></div><?php endif; ?>
 
       <div class="row g-3 mb-4">
         <div class="col-md-4"><div class="stat-card iga-card-static"><div class="stat-value"><?= $draftCount ?></div><div class="stat-label">Draft</div></div></div>
@@ -69,7 +93,11 @@ iga_portal_begin('instructor', $user, $pageTitle, $igaCurrent, ['description' =>
               </div>
               <div class="d-flex gap-2">
                 <a href="<?= e(iga_url('pages/instructor/course-edit.php?id=' . (int) $c['id'])) ?>" class="btn btn-sm btn-iga-outline">Edit</a>
-                <button class="btn btn-sm btn-iga" onclick="IGA.confirm('Submit for review?', 'Admin will review within 48 hours.').then(r => r.isConfirmed && IGA.toast('Submitted for review', 'success'))">Submit for review</button>
+                <form method="post" class="d-inline" onsubmit="return confirm('Submit this course for admin review?');">
+                  <input type="hidden" name="action" value="submit_review" />
+                  <input type="hidden" name="course_id" value="<?= (int) $c['id'] ?>" />
+                  <button type="submit" class="btn btn-sm btn-iga">Submit for review</button>
+                </form>
               </div>
             </div>
           </div>

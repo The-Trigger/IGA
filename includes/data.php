@@ -113,6 +113,7 @@ function iga_portal_begin(string $portal, array $user, string $pageTitle, string
     $notifCount = $opts['notifCount'] ?? iga_unread_notif_count((int) $user['id']);
     $topbarTitle = $opts['topbarTitle'] ?? $pageTitle;
     $pendingBadge = $opts['pendingBadge'] ?? iga_unread_notif_count((int) $user['id']);
+    $GLOBALS['igaPortal'] = $portal;
     require IGA_ROOT . '/includes/portal-head.php';
     echo '<body class="dashboard-body">';
     echo '<a class="visually-hidden-focusable" href="#mainContent">Skip to content</a>';
@@ -136,6 +137,16 @@ function iga_portal_begin(string $portal, array $user, string $pageTitle, string
 function iga_portal_end(array $extraJs = []): void
 {
     echo '</main></div>';
+
+    // Instructor pages all get the AI assist picker + generate modal
+    if (($GLOBALS['igaPortal'] ?? '') === 'instructor') {
+        require IGA_ROOT . '/includes/instructor-ai-widget.php';
+        $aiScript = iga_asset('js/instructor-ai.js');
+        if (!in_array($aiScript, $extraJs, true)) {
+            $extraJs[] = $aiScript;
+        }
+    }
+
     // Bring page-level vars into include scope for portal-scripts.php
     $inlineFooterScripts = $GLOBALS['inlineFooterScripts'] ?? ($inlineFooterScripts ?? '');
     require IGA_ROOT . '/includes/portal-scripts.php';

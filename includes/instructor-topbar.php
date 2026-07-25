@@ -15,6 +15,9 @@ $pendingBadge = $pendingBadge ?? 0;
     </div>
   </div>
   <div class="d-flex align-items-center gap-2">
+    <button class="btn btn-iga btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#aiToolPicker" aria-controls="aiToolPicker">
+      <i class="fas fa-wand-magic-sparkles"></i><span class="d-none d-md-inline ms-1">AI Assist</span>
+    </button>
     <button class="btn btn-iga-ghost position-relative" type="button" aria-label="Notifications"><i class="fas fa-bell"></i><?php if ($pendingBadge > 0): ?><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.6rem"><?= (int) min(9, $pendingBadge) ?></span><?php endif; ?></button>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
     <span class="d-none d-md-inline small fw-semibold"><?= e($user ? iga_full_name($user) : '') ?></span>
