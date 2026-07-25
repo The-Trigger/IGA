@@ -9,66 +9,25 @@ $dbCourses = iga_db()->query(
      WHERE c.status = 'published'
      ORDER BY c.students_count DESC"
 )->fetchAll();
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Browse IGA courses — filter by category, difficulty, price, and ratings. Enroll or save to wishlist." />
-  <title>Courses | IGA — Ikigugu Group Academy</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
-  <link rel="stylesheet" href="../assets/css/main.css" />
-  <link rel="stylesheet" href="../assets/css/dark-mode.css" />
-</head>
-<body>
-  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
 
-  <nav class="navbar navbar-expand-lg iga-navbar sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="../index.php">
-        <img src="../assets/images/logo.svg" alt="" width="40" height="40" class="rounded" />
-        <span>Ikigugu Academy</span>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navMain">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-          <li class="nav-item"><a class="nav-link" href="../index.php">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.php">About</a></li>
-          <li class="nav-item"><a class="nav-link active" href="courses.php">Courses</a></li>
-          <li class="nav-item"><a class="nav-link" href="pricing.php">Pricing</a></li>
-          <li class="nav-item"><a class="nav-link" href="contact.php">Contact</a></li>
-          <li class="nav-item"><button class="theme-toggle ms-lg-2" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li>
-          <li class="nav-item ms-lg-2"><a class="btn btn-iga-outline btn-sm" href="auth/login.php">Login</a></li>
-          <li class="nav-item"><a class="btn btn-iga btn-sm" href="auth/register.php">Get Started</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <header class="page-hero">
-    <div class="container">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb mb-3">
-          <li class="breadcrumb-item"><a href="../index.php">Home</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Courses</li>
-        </ol>
-      </nav>
-      <h1 class="display-brand mb-2" data-aos="fade-up">Explore courses</h1>
-      <p class="mb-4 opacity-90" data-aos="fade-up" data-aos-delay="60">480+ expert-led paths with AI study tools built in.</p>
-      <form class="hero-search mx-0" data-iga-search="courses.html" role="search" data-aos="fade-up" data-aos-delay="100">
+$coursesHeroSearch = <<<HTML
+      <form class="hero-search mx-0" role="search" data-aos="fade-up" data-aos-delay="100">
         <input type="search" id="courseSearch" placeholder="Search courses, skills, topics…" aria-label="Search courses" />
         <button class="btn btn-iga" type="submit"><i class="fas fa-search"></i></button>
       </form>
-    </div>
-  </header>
+HTML;
 
-  <main id="main" class="section pt-4">
+iga_public_begin('Courses | IGA — Ikigugu Group Academy', 'courses', [
+    'description' => 'Browse IGA courses — filter by category, difficulty, price, and ratings. Enroll or save to wishlist.',
+    'mainClass' => 'section pt-4',
+    'hero' => [
+        'title' => 'Explore courses',
+        'subtitle' => count($dbCourses) . '+ expert-led paths with AI study tools built in.',
+        'breadcrumb' => ['Home' => iga_url('index.php'), 'Courses' => null],
+        'html' => $coursesHeroSearch,
+    ],
+]);
+?>
     <div class="container">
       <!-- Filters -->
       <div class="filter-bar" data-aos="fade-up">
@@ -173,61 +132,7 @@ $dbCourses = iga_db()->query(
         <button type="button" class="btn btn-iga" id="clearFiltersEmpty">Clear filters</button>
       </div>
     </div>
-  </main>
-
-  <footer class="iga-footer">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <div class="d-flex align-items-center gap-2 mb-3">
-            <span class="iga-logo">IGA</span>
-            <strong class="text-white">Ikigugu Group Academy</strong>
-          </div>
-          <p>AI-powered learning for the next generation of builders, leaders, and creators.</p>
-          <div class="social-links mt-3">
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
-            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-          </div>
-        </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h5>Explore</h5>
-          <ul class="list-unstyled">
-            <li class="mb-2"><a href="courses.php">Courses</a></li>
-            <li class="mb-2"><a href="pricing.php">Pricing</a></li>
-            <li class="mb-2"><a href="about.php">About</a></li>
-            <li class="mb-2"><a href="contact.php">Contact</a></li>
-          </ul>
-        </div>
-        <div class="col-6 col-md-3 col-lg-2">
-          <h5>Portals</h5>
-          <ul class="list-unstyled">
-            <li class="mb-2"><a href="student/dashboard.php">Student</a></li>
-            <li class="mb-2"><a href="instructor/dashboard.php">Instructor</a></li>
-            <li class="mb-2"><a href="admin/dashboard.php">Admin</a></li>
-            <li class="mb-2"><a href="auth/login.php">Login</a></li>
-          </ul>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <h5>Contact</h5>
-          <p class="mb-1"><i class="fas fa-envelope me-2"></i> hello@ikigugu.academy</p>
-          <p class="mb-1"><i class="fas fa-phone me-2"></i> +250 788 000 000</p>
-          <p class="mb-0"><i class="fas fa-location-dot me-2"></i> Kigali, Rwanda</p>
-        </div>
-      </div>
-      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
-        <span>&copy; 2026 Ikigugu Group Academy. All rights reserved.</span>
-        <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="../assets/js/main.js"></script>
-  <script src="../assets/js/components.js"></script>
+<?php ob_start(); ?>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const items = [...document.querySelectorAll(".course-item")];
@@ -298,7 +203,7 @@ $dbCourses = iga_db()->query(
       document.querySelectorAll("[data-enroll]").forEach((btn) => {
         btn.addEventListener("click", () => {
           IGA.confirm("Enroll in this course?", "Sign in or create an account to continue.").then((r) => {
-            if (r.isConfirmed) window.location.href = "auth/login.html";
+            if (r.isConfirmed) window.location.href = "auth/login.php";
           });
         });
       });
@@ -317,5 +222,4 @@ $dbCourses = iga_db()->query(
       applyFilters();
     });
   </script>
-</body>
-</html>
+<?php iga_public_end(['inlineScripts' => ob_get_clean()]); ?>

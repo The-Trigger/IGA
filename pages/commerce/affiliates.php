@@ -34,20 +34,24 @@ $recentPayments = iga_fetch_all(
     'SELECT description, amount, created_at, status FROM payments WHERE user_id != ? AND status = ? ORDER BY created_at DESC LIMIT 4',
     [$userId, 'completed']
 );
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="IGA affiliate dashboard — track referrals, earnings, and share your unique links." />
-  <title>Affiliate Program | IGA — Ikigugu Group Academy</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
-  <link rel="stylesheet" href="../../assets/css/main.css" />
-  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
-  <style>
+
+$tierLabel = ($affiliate['status'] ?? '') === 'active' ? 'Gold Partner · 22% commission' : 'Starter · Join the program';
+$pendingPayoutFormatted = number_format($pendingPayout, 2);
+$affiliatesHeroHtml = <<<HTML
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+          <h1 class="display-brand mb-2">Affiliate dashboard</h1>
+          <p class="mb-2 opacity-90">Earn 20% commission on every referred sale. Payouts monthly via PayPal or bank transfer.</p>
+          <span class="tier-badge"><i class="fas fa-star" aria-hidden="true"></i> {$tierLabel}</span>
+        </div>
+        <button type="button" class="btn btn-iga" id="requestPayout"><i class="fas fa-money-bill-transfer me-2"></i>Request payout (\${$pendingPayoutFormatted})</button>
+      </div>
+HTML;
+
+iga_public_begin('Affiliate Program | IGA — Ikigugu Group Academy', 'courses', [
+    'description' => 'IGA affiliate dashboard — track referrals, earnings, and share your unique links.',
+    'mainClass' => 'section pt-0',
+    'inlineCss' => '
     .affiliate-link-box {
       font-family: ui-monospace, monospace;
       font-size: 0.85rem;
@@ -83,64 +87,13 @@ $recentPayments = iga_fetch_all(
       font-weight: 700;
       font-size: 0.85rem;
     }
-  </style>
-</head>
-<body>
-  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
-
-  <nav class="navbar navbar-expand-lg iga-navbar glass sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="../../index.php">
-        <img src="../../assets/images/logo.svg" alt="" width="40" height="40" class="rounded" />
-        <span>Ikigugu Academy</span>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navMain">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <li class="nav-item"><a class="nav-link" href="../../index.php">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="../courses.php">Courses</a></li>
-          <li class="nav-item"><a class="nav-link" href="../pricing.php">Pricing</a></li>
-          <li class="nav-item d-none d-lg-block">
-            <button class="search-trigger" type="button" data-cmdk-open aria-label="Open search (Ctrl+K)">
-              <i class="fas fa-search" aria-hidden="true"></i>
-              <span class="label">Search…</span>
-              <span class="cmdk-kbd">Ctrl K</span>
-            </button>
-          </li>
-          <li class="nav-item">
-            <a href="cart.php" class="btn btn-iga-ghost position-relative" aria-label="Shopping cart">
-              <i class="fas fa-cart-shopping"></i>
-            </a>
-          </li>
-          <li class="nav-item"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li>
-          <li class="nav-item"><a class="btn btn-iga-outline btn-sm" href="../auth/logout.php">Logout</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <header class="page-hero">
-    <div class="container">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb mb-3">
-          <li class="breadcrumb-item"><a href="../../index.php">Home</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Affiliates</li>
-        </ol>
-      </nav>
-      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
-        <div>
-          <h1 class="display-brand mb-2">Affiliate dashboard</h1>
-          <p class="mb-2 opacity-90">Earn 20% commission on every referred sale. Payouts monthly via PayPal or bank transfer.</p>
-          <span class="tier-badge"><i class="fas fa-star" aria-hidden="true"></i> <?= ($affiliate['status'] ?? '') === 'active' ? 'Gold Partner · 22% commission' : 'Starter · Join the program' ?></span>
-        </div>
-        <button type="button" class="btn btn-iga" id="requestPayout"><i class="fas fa-money-bill-transfer me-2"></i>Request payout ($<?= number_format($pendingPayout, 2) ?>)</button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main" class="section pt-0">
+  ',
+    'hero' => [
+        'breadcrumb' => ['Home' => iga_url('index.php'), 'Affiliates' => null],
+        'html' => $affiliatesHeroHtml,
+    ],
+]);
+?>
     <div class="container">
       <div class="row g-3 mb-4">
         <div class="col-6 col-md-3" data-aos="fade-up">
@@ -271,22 +224,7 @@ $recentPayments = iga_fetch_all(
         </div>
       </div>
     </div>
-  </main>
-
-  <footer class="iga-footer">
-    <div class="container">
-      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
-        <span>&copy; 2026 Ikigugu Group Academy</span>
-        <span><a href="../contact.php">Affiliate support</a> · <a href="#">Program terms</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="../../assets/js/main.js"></script>
-  <script src="../../assets/js/components.js"></script>
+<?php ob_start(); ?>
   <script>
     document.querySelectorAll("[data-copy]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -297,5 +235,4 @@ $recentPayments = iga_fetch_all(
       Swal.fire({ title: "Payout requested", text: "$<?= number_format($pendingPayout, 2) ?> will be sent within 3–5 business days (demo).", icon: "success", confirmButtonColor: "#198754" });
     });
   </script>
-</body>
-</html>
+<?php iga_public_end(['inlineScripts' => ob_get_clean()]); ?>

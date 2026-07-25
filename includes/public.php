@@ -13,7 +13,8 @@ declare(strict_types=1);
  *   extraCss      — array of stylesheet URLs
  *   inlineCss     — raw <style> block
  *   mainClass     — extra classes for <main>
- *   hero          — ['title','subtitle','breadcrumb' => [label => url|null], 'center' => bool, 'html' => raw]
+ *   hero          — ['title','titleClass','subtitle','subtitleHtml','breadcrumb' => [label => url|null],
+ *                    'center' => bool, 'class' => extra hero classes, 'preHtml' => raw before title, 'html' => raw after subtitle]
  */
 function iga_public_begin(string $pageTitle, string $igaCurrent = '', array $opts = []): void
 {
@@ -54,11 +55,16 @@ function iga_public_hero(array $hero): void
 {
     $title = (string) ($hero['title'] ?? '');
     $subtitle = (string) ($hero['subtitle'] ?? '');
+    // subtitleHtml keeps inline markup (e.g. <strong>, <time>) that escaping would strip.
+    $subtitleHtml = (string) ($hero['subtitleHtml'] ?? '');
     $crumbs = (array) ($hero['breadcrumb'] ?? []);
     $center = !empty($hero['center']);
     $html = (string) ($hero['html'] ?? '');
+    $preHtml = (string) ($hero['preHtml'] ?? '');
+    $titleClass = (string) ($hero['titleClass'] ?? 'display-brand mb-2');
+    $heroClass = trim('page-hero ' . (string) ($hero['class'] ?? ''));
     ?>
-    <header class="page-hero">
+    <header class="<?= e($heroClass) ?>">
       <div class="container<?= $center ? ' text-center' : '' ?>">
         <?php if ($crumbs): ?>
         <nav aria-label="breadcrumb">
@@ -75,11 +81,12 @@ function iga_public_hero(array $hero): void
           </ol>
         </nav>
         <?php endif; ?>
+        <?= $preHtml ?>
         <?php if ($title !== ''): ?>
-        <h1 class="display-brand mb-2" data-aos="fade-up"><?= e($title) ?></h1>
+        <h1 class="<?= e($titleClass) ?>" data-aos="fade-up"><?= e($title) ?></h1>
         <?php endif; ?>
-        <?php if ($subtitle !== ''): ?>
-        <p class="<?= $html !== '' ? 'mb-4' : 'mb-0' ?> opacity-90<?= $center ? ' mx-auto' : '' ?>" style="max-width:640px" data-aos="fade-up" data-aos-delay="60"><?= e($subtitle) ?></p>
+        <?php if ($subtitle !== '' || $subtitleHtml !== ''): ?>
+        <p class="<?= $html !== '' ? 'mb-4' : 'mb-0' ?> opacity-90<?= $center ? ' mx-auto' : '' ?>" style="max-width:640px" data-aos="fade-up" data-aos-delay="60"><?= $subtitleHtml !== '' ? $subtitleHtml : e($subtitle) ?></p>
         <?php endif; ?>
         <?= $html ?>
       </div>

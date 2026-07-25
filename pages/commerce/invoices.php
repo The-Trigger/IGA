@@ -20,65 +20,8 @@ $nextRenewal = iga_fetch_one(
     [$userId, 'active']
 );
 $nextRenewalFormatted = $nextRenewal ? date('M j, Y', strtotime((string) $nextRenewal['ends_at'])) : '—';
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="View and download your IGA invoices and payment history." />
-  <title>Invoices | IGA — Ikigugu Group Academy</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
-  <link rel="stylesheet" href="../../assets/css/main.css" />
-  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
-</head>
-<body>
-  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
 
-  <nav class="navbar navbar-expand-lg iga-navbar glass sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="../../index.php">
-        <img src="../../assets/images/logo.svg" alt="" width="40" height="40" class="rounded" />
-        <span>Ikigugu Academy</span>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navMain">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <li class="nav-item"><a class="nav-link" href="../../index.php">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="../courses.php">Courses</a></li>
-          <li class="nav-item"><a class="nav-link" href="../pricing.php">Pricing</a></li>
-          <li class="nav-item d-none d-lg-block">
-            <button class="search-trigger" type="button" data-cmdk-open aria-label="Open search (Ctrl+K)">
-              <i class="fas fa-search" aria-hidden="true"></i>
-              <span class="label">Search…</span>
-              <span class="cmdk-kbd">Ctrl K</span>
-            </button>
-          </li>
-          <li class="nav-item">
-            <a href="cart.php" class="btn btn-iga-ghost position-relative" aria-label="Shopping cart">
-              <i class="fas fa-cart-shopping"></i>
-            </a>
-          </li>
-          <li class="nav-item"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li>
-          <li class="nav-item"><a class="btn btn-iga-outline btn-sm" href="../auth/logout.php">Logout</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <header class="page-hero">
-    <div class="container">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb mb-3">
-          <li class="breadcrumb-item"><a href="../../index.php">Home</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Invoices</li>
-        </ol>
-      </nav>
+$invoicesHeroHtml = <<<HTML
       <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
         <div>
           <h1 class="display-brand mb-2">Invoices</h1>
@@ -86,10 +29,18 @@ $nextRenewalFormatted = $nextRenewal ? date('M j, Y', strtotime((string) $nextRe
         </div>
         <button type="button" class="btn btn-iga-outline btn-sm" id="exportCsv"><i class="fas fa-file-csv me-1"></i>Export CSV</button>
       </div>
-    </div>
-  </header>
+HTML;
 
-  <main id="main" class="section">
+iga_public_begin('Invoices | IGA — Ikigugu Group Academy', 'courses', [
+    'description' => 'View and download your IGA invoices and payment history.',
+    'mainClass' => 'section',
+    'extraCss' => ['https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css'],
+    'hero' => [
+        'breadcrumb' => ['Home' => iga_url('index.php'), 'Invoices' => null],
+        'html' => $invoicesHeroHtml,
+    ],
+]);
+?>
     <div class="container">
       <div class="row g-3 mb-4">
         <div class="col-md-4" data-aos="fade-up">
@@ -163,25 +114,7 @@ $nextRenewalFormatted = $nextRenewal ? date('M j, Y', strtotime((string) $nextRe
         </div>
       </div>
     </div>
-  </main>
-
-  <footer class="iga-footer">
-    <div class="container">
-      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
-        <span>&copy; 2026 Ikigugu Group Academy</span>
-        <span><a href="subscriptions.php">Subscriptions</a> · <a href="../contact.php">Billing support</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
-  <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="../../assets/js/main.js"></script>
-  <script src="../../assets/js/components.js"></script>
+<?php ob_start(); ?>
   <script>
     $("#invoicesTable").DataTable({ order: [[1, "desc"]], pageLength: 10, language: { search: "Filter invoices:" } });
     document.querySelectorAll("[data-download-invoice]").forEach((btn) => {
@@ -191,5 +124,13 @@ $nextRenewalFormatted = $nextRenewal ? date('M j, Y', strtotime((string) $nextRe
     });
     document.getElementById("exportCsv")?.addEventListener("click", () => window.IGA?.toast?.("CSV export started (demo)"));
   </script>
-</body>
-</html>
+<?php
+iga_public_end([
+    'extraJs' => [
+        'https://code.jquery.com/jquery-3.7.1.min.js',
+        'https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js',
+        'https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js',
+    ],
+    'inlineScripts' => ob_get_clean(),
+]);
+?>

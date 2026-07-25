@@ -33,20 +33,14 @@ $currentPlanName = $activeSub['plan_name'] ?? 'Free';
 $currentPlanSlug = $activeSub['plan_slug'] ?? 'free';
 $autoRenew = (int) ($activeSub['auto_renew'] ?? 0) === 1;
 $paymentMethod = $activeSub['payment_method'] ?? 'card';
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Manage your IGA subscription — Free, Premium Monthly, or Premium Annual." />
-  <title>Subscriptions | IGA — Ikigugu Group Academy</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
-  <link rel="stylesheet" href="../../assets/css/main.css" />
-  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
-  <style>
+
+$subHeroSubtitle = "You're on <strong>" . e($currentPlanName) . '</strong>'
+    . ($renewDate ? ' · Renews <time datetime="' . e($renewIso) . '">' . e((string) $renewFormatted) . '</time>' : '');
+
+iga_public_begin('Subscriptions | IGA — Ikigugu Group Academy', 'courses', [
+    'description' => 'Manage your IGA subscription — Free, Premium Monthly, or Premium Annual.',
+    'mainClass' => 'section',
+    'inlineCss' => '
     .plan-current { border: 2px solid var(--iga-primary) !important; position: relative; }
     .plan-current::before {
       content: "Current plan";
@@ -62,58 +56,14 @@ $paymentMethod = $activeSub['payment_method'] ?? 'card';
     }
     .billing-history li { padding: 0.75rem 0; border-bottom: 1px solid var(--iga-border); }
     .billing-history li:last-child { border-bottom: none; }
-  </style>
-</head>
-<body>
-  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
-
-  <nav class="navbar navbar-expand-lg iga-navbar glass sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="../../index.php">
-        <img src="../../assets/images/logo.svg" alt="" width="40" height="40" class="rounded" />
-        <span>Ikigugu Academy</span>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navMain">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <li class="nav-item"><a class="nav-link" href="../../index.php">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="../courses.php">Courses</a></li>
-          <li class="nav-item"><a class="nav-link" href="../pricing.php">Pricing</a></li>
-          <li class="nav-item d-none d-lg-block">
-            <button class="search-trigger" type="button" data-cmdk-open aria-label="Open search (Ctrl+K)">
-              <i class="fas fa-search" aria-hidden="true"></i>
-              <span class="label">Search…</span>
-              <span class="cmdk-kbd">Ctrl K</span>
-            </button>
-          </li>
-          <li class="nav-item">
-            <a href="cart.php" class="btn btn-iga-ghost position-relative" aria-label="Shopping cart">
-              <i class="fas fa-cart-shopping"></i>
-            </a>
-          </li>
-          <li class="nav-item"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li>
-          <li class="nav-item"><a class="btn btn-iga-outline btn-sm" href="../auth/logout.php">Logout</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <header class="page-hero">
-    <div class="container">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb mb-3">
-          <li class="breadcrumb-item"><a href="../../index.php">Home</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Subscriptions</li>
-        </ol>
-      </nav>
-      <h1 class="display-brand mb-2">Manage subscription</h1>
-      <p class="mb-0 opacity-90">You're on <strong><?= e($currentPlanName) ?></strong><?php if ($renewDate): ?> · Renews <time datetime="<?= e($renewIso) ?>"><?= e($renewFormatted) ?></time><?php endif; ?></p>
-    </div>
-  </header>
-
-  <main id="main" class="section">
+  ',
+    'hero' => [
+        'title' => 'Manage subscription',
+        'subtitleHtml' => $subHeroSubtitle,
+        'breadcrumb' => ['Home' => iga_url('index.php'), 'Subscriptions' => null],
+    ],
+]);
+?>
     <div class="container">
       <?php if ($activeSub && ($activeSub['status'] ?? '') === 'active'): ?>
       <div class="alert alert-success d-flex align-items-start gap-3 mb-4" role="status" data-aos="fade-up">
@@ -210,27 +160,11 @@ $paymentMethod = $activeSub['payment_method'] ?? 'card';
         </div>
       </div>
     </div>
-  </main>
-
-  <footer class="iga-footer">
-    <div class="container">
-      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
-        <span>&copy; 2026 Ikigugu Group Academy</span>
-        <span><a href="../pricing.php">Compare plans</a> · <a href="../contact.php">Billing help</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="../../assets/js/main.js"></script>
-  <script src="../../assets/js/components.js"></script>
+<?php ob_start(); ?>
   <script>
     const confirm = (title, text, cb) => Swal.fire({ title, text, icon: "warning", showCancelButton: true, confirmButtonColor: "#198754", cancelButtonColor: "#6c757d" }).then((r) => { if (r.isConfirmed) cb(); });
     document.getElementById("cancelSub")?.addEventListener("click", () => confirm("Cancel subscription?", "You'll keep access until your billing period ends.", () => window.IGA?.toast?.("Subscription canceled (demo)")));
     document.querySelectorAll(".plan-switch-btn").forEach(btn => btn.addEventListener("click", () => confirm("Switch plan?", "Prorated credit will apply to your next bill.", () => window.IGA?.toast?.("Plan change scheduled (demo)"))));
     document.getElementById("upgradeLifetime")?.addEventListener("click", () => Swal.fire({ title: "Lifetime access", text: "One-time $399 — never pay again (demo).", icon: "info", showCancelButton: true, confirmButtonColor: "#198754" }).then((r) => { if (r.isConfirmed) window.IGA?.toast?.("Upgrade initiated (demo)"); }));
   </script>
-</body>
-</html>
+<?php iga_public_end(['inlineScripts' => ob_get_clean()]); ?>

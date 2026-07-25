@@ -23,20 +23,21 @@ foreach ($cartItems as $item) {
 }
 $tax = round($subtotal * 0.08, 2);
 $total = round($subtotal + $tax, 2);
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="IGA checkout — complete your purchase securely." />
-  <title>Checkout | IGA — Ikigugu Group Academy</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
-  <link rel="stylesheet" href="../../assets/css/main.css" />
-  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
-  <style>
+
+$checkoutStepsHtml = <<<HTML
+      <div class="checkout-steps mb-3" aria-label="Checkout progress">
+        <span class="step done"><span class="step-num"><i class="fas fa-check" style="font-size:0.65rem"></i></span> Cart</span>
+        <i class="fas fa-chevron-right text-muted small align-self-center" aria-hidden="true"></i>
+        <span class="step active"><span class="step-num">2</span> Billing</span>
+        <i class="fas fa-chevron-right text-muted small align-self-center" aria-hidden="true"></i>
+        <span class="step"><span class="step-num">3</span> Confirm</span>
+      </div>
+HTML;
+
+iga_public_begin('Checkout | IGA — Ikigugu Group Academy', 'courses', [
+    'description' => 'IGA checkout — complete your purchase securely.',
+    'mainClass' => 'section pt-0',
+    'inlineCss' => '
     .payment-option { cursor: pointer; transition: border-color var(--iga-transition), box-shadow var(--iga-transition); }
     .payment-option:has(input:checked) { border-color: var(--iga-primary) !important; box-shadow: 0 0 0 3px rgba(25,135,84,0.15); }
     .payment-option input { position: absolute; opacity: 0; }
@@ -47,64 +48,16 @@ $total = round($subtotal + $tax, 2);
     .step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--iga-bg-muted); display: grid; place-items: center; font-size: 0.75rem; }
     .step.active .step-num, .step.done .step-num { background: var(--iga-primary); color: #fff; }
     .order-summary { position: sticky; top: 88px; }
-  </style>
-</head>
-<body>
-  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
-
-  <nav class="navbar navbar-expand-lg iga-navbar glass sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="../../index.php">
-        <img src="../../assets/images/logo.svg" alt="" width="40" height="40" class="rounded" />
-        <span>Ikigugu Academy</span>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navMain">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <li class="nav-item"><a class="nav-link" href="../../index.php">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="../courses.php">Courses</a></li>
-          <li class="nav-item"><a class="nav-link" href="../pricing.php">Pricing</a></li>
-          <li class="nav-item d-none d-lg-block">
-            <button class="search-trigger" type="button" data-cmdk-open aria-label="Open search (Ctrl+K)">
-              <i class="fas fa-search" aria-hidden="true"></i>
-              <span class="label">Search…</span>
-              <span class="cmdk-kbd">Ctrl K</span>
-            </button>
-          </li>
-          <li class="nav-item">
-            <a href="cart.php" class="btn btn-iga-ghost position-relative" aria-label="Shopping cart, <?= $cartCount ?> items">
-              <i class="fas fa-cart-shopping"></i>
-              <?php if ($cartCount > 0): ?><span class="cart-badge"><?= $cartCount ?></span><?php endif; ?>
-            </a>
-          </li>
-          <li class="nav-item"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <header class="page-hero py-4">
-    <div class="container">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb mb-3">
-          <li class="breadcrumb-item"><a href="cart.php">Cart</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Checkout</li>
-        </ol>
-      </nav>
-      <div class="checkout-steps mb-3" aria-label="Checkout progress">
-        <span class="step done"><span class="step-num"><i class="fas fa-check" style="font-size:0.65rem"></i></span> Cart</span>
-        <i class="fas fa-chevron-right text-muted small align-self-center" aria-hidden="true"></i>
-        <span class="step active"><span class="step-num">2</span> Billing</span>
-        <i class="fas fa-chevron-right text-muted small align-self-center" aria-hidden="true"></i>
-        <span class="step"><span class="step-num">3</span> Confirm</span>
-      </div>
-      <h1 class="h3 mb-0">Secure checkout</h1>
-    </div>
-  </header>
-
-  <main id="main" class="section pt-0">
+  ',
+    'hero' => [
+        'class' => 'py-4',
+        'title' => 'Secure checkout',
+        'titleClass' => 'h3 mb-0',
+        'breadcrumb' => ['Cart' => 'cart.php', 'Checkout' => null],
+        'preHtml' => $checkoutStepsHtml,
+    ],
+]);
+?>
     <div class="container">
       <form id="checkoutForm" class="row g-4 needs-validation" novalidate>
         <div class="col-lg-7">
@@ -236,21 +189,7 @@ $total = round($subtotal + $tax, 2);
         </div>
       </form>
     </div>
-  </main>
-
-  <footer class="iga-footer">
-    <div class="container">
-      <div class="footer-bottom text-center">
-        <span>&copy; 2026 Ikigugu Group Academy · <a href="../contact.php">Need help?</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="../../assets/js/main.js"></script>
-  <script src="../../assets/js/components.js"></script>
+<?php ob_start(); ?>
   <script>
     document.getElementById("checkoutForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -269,5 +208,4 @@ $total = round($subtotal + $tax, 2);
       });
     });
   </script>
-</body>
-</html>
+<?php iga_public_end(['inlineScripts' => ob_get_clean()]); ?>

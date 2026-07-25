@@ -20,20 +20,11 @@ $accountBalance = (float) iga_fetch_one(
 )['total'];
 
 $sampleCode = $displayCards[0]['code'] ?? 'GIFT-IGA-XXXX';
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Purchase or redeem IGA gift cards for courses and subscriptions." />
-  <title>Gift Cards | IGA — Ikigugu Group Academy</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
-  <link rel="stylesheet" href="../../assets/css/main.css" />
-  <link rel="stylesheet" href="../../assets/css/dark-mode.css" />
-  <style>
+
+iga_public_begin('Gift Cards | IGA — Ikigugu Group Academy', 'courses', [
+    'description' => 'Purchase or redeem IGA gift cards for courses and subscriptions.',
+    'mainClass' => 'section',
+    'inlineCss' => '
     .gift-card-preview {
       aspect-ratio: 1.6;
       border-radius: var(--iga-radius-lg);
@@ -68,58 +59,15 @@ $sampleCode = $displayCards[0]['code'] ?? 'GIFT-IGA-XXXX';
       font-weight: 700;
       color: var(--iga-secondary-dark);
     }
-  </style>
-</head>
-<body>
-  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
-
-  <nav class="navbar navbar-expand-lg iga-navbar glass sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="../../index.php">
-        <img src="../../assets/images/logo.svg" alt="" width="40" height="40" class="rounded" />
-        <span>Ikigugu Academy</span>
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navMain">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <li class="nav-item"><a class="nav-link" href="../../index.php">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="../courses.php">Courses</a></li>
-          <li class="nav-item"><a class="nav-link" href="../pricing.php">Pricing</a></li>
-          <li class="nav-item d-none d-lg-block">
-            <button class="search-trigger" type="button" data-cmdk-open aria-label="Open search (Ctrl+K)">
-              <i class="fas fa-search" aria-hidden="true"></i>
-              <span class="label">Search…</span>
-              <span class="cmdk-kbd">Ctrl K</span>
-            </button>
-          </li>
-          <li class="nav-item">
-            <a href="cart.php" class="btn btn-iga-ghost position-relative" aria-label="Shopping cart">
-              <i class="fas fa-cart-shopping"></i>
-            </a>
-          </li>
-          <li class="nav-item"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li>
-          <li class="nav-item"><a class="btn btn-iga-outline btn-sm" href="../auth/logout.php">Logout</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <header class="page-hero">
-    <div class="container text-center">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb mb-3 justify-content-center">
-          <li class="breadcrumb-item"><a href="../../index.php">Home</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Gift Cards</li>
-        </ol>
-      </nav>
-      <h1 class="display-brand mb-2">Gift the joy of learning</h1>
-      <p class="mb-0 opacity-90 mx-auto" style="max-width:520px">Purchase gift cards for friends and family, or redeem a code to add balance to your account.</p>
-    </div>
-  </header>
-
-  <main id="main" class="section">
+  ',
+    'hero' => [
+        'title' => 'Gift the joy of learning',
+        'subtitle' => 'Purchase gift cards for friends and family, or redeem a code to add balance to your account.',
+        'breadcrumb' => ['Home' => iga_url('index.php'), 'Gift Cards' => null],
+        'center' => true,
+    ],
+]);
+?>
     <div class="container">
       <?php if ($displayCards !== []): ?>
       <div class="iga-card iga-card-static p-4 mb-4" data-aos="fade-up">
@@ -218,21 +166,7 @@ $sampleCode = $displayCards[0]['code'] ?? 'GIFT-IGA-XXXX';
         </div>
       </div>
     </div>
-  </main>
-
-  <footer class="iga-footer">
-    <div class="container">
-      <div class="footer-bottom text-center">
-        <span>&copy; 2026 Ikigugu Group Academy · Gift cards never expire</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="../../assets/js/main.js"></script>
-  <script src="../../assets/js/components.js"></script>
+<?php ob_start(); ?>
   <script>
     let selectedAmount = 50;
     const validCodes = <?= json_encode(array_column($displayCards, 'code')) ?>;
@@ -261,5 +195,4 @@ $sampleCode = $displayCards[0]['code'] ?? 'GIFT-IGA-XXXX';
       }
     });
   </script>
-</body>
-</html>
+<?php iga_public_end(['inlineScripts' => ob_get_clean()]); ?>
